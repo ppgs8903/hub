@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight, LayoutGrid, List, Rows3 } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, LayoutGrid, List, Rows3 } from 'lucide-react'
 import { Badge } from './ui/badge'
 
 export type Layout = 'grid' | 'list' | 'masonry'
@@ -49,10 +49,65 @@ const wrap: Record<Layout, string> = {
 
 type Project = { name: string; cat: string; desc: string; url: string; img: string; alt: string }
 
+function ProjectCarouselCell({ projects }: { projects: Project[] }) {
+  const [idx, setIdx] = useState(0)
+  const [paused, setPaused] = useState(false)
+  useEffect(() => {
+    if (paused) return
+    const id = setInterval(() => setIdx((v) => (v + 1) % projects.length), 3000)
+    return () => clearInterval(id)
+  }, [paused, projects.length])
+  const p = projects[idx]
+  const go = (d: number) => setIdx((v) => (v + d + projects.length) % projects.length)
+  return (
+    <div
+      className="group relative block overflow-hidden rounded-xl bg-[#001e2b] shadow-[0_12px_24px_-4px_rgba(0,30,43,0.25)]"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      aria-roledescription="carousel"
+      aria-label="Featured projects carousel"
+    >
+      <a href={p.url} target="_blank" rel="noopener noreferrer" className="block">
+        <img key={p.name} src={p.img} alt={p.alt} loading="lazy" className="h-44 w-full object-cover opacity-90 transition-opacity duration-500" />
+        <div className="p-6">
+          <span className="flex items-center justify-between">
+            <h3 className="text-lg font-medium text-white">{p.name}</h3>
+            <ArrowUpRight className="size-4 text-[#00ed64]" />
+          </span>
+          <p className="mt-1 line-clamp-2 text-sm text-[#c8d6cf]">{p.desc}</p>
+          <Badge variant="secondary" className="mt-4 rounded-full bg-[#00684a] px-2.5 py-0.5 text-[13px] font-semibold text-white">{p.cat}</Badge>
+        </div>
+      </a>
+      <button type="button" aria-label="Previous project" onClick={() => go(-1)} className="absolute top-[70px] left-2 flex size-8 items-center justify-center rounded-full bg-[#00684a] text-white hover:bg-[#00563d]">
+        <ChevronLeft className="size-5" />
+      </button>
+      <button type="button" aria-label="Next project" onClick={() => go(1)} className="absolute top-[70px] right-2 flex size-8 items-center justify-center rounded-full bg-[#00684a] text-white hover:bg-[#00563d]">
+        <ChevronRight className="size-5" />
+      </button>
+      <div className="absolute right-0 bottom-3 left-0 flex justify-center gap-1.5">
+        {projects.map((item, i) => (
+          <button
+            key={item.name}
+            type="button"
+            aria-label={`Show ${item.name}`}
+            aria-current={i === idx}
+            onClick={() => setIdx(i)}
+            className={`h-1.5 rounded-full transition-all ${i === idx ? 'w-5 bg-[#00ed64]' : 'w-1.5 bg-white/40'}`}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function ProjectCards({ projects, layout }: { projects: Project[]; layout: Layout }) {
+  const mid = Math.floor(projects.length / 2)
   return (
     <div className={wrap[layout]}>
       {projects.map((p, i) =>
+        layout === 'grid' && i === mid ? (
+          <ProjectCarouselCell key="project-carousel" projects={projects} />
+        ) : (
         layout === 'list' ? (
           <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="group flex podx-card overflow-hidden">
             <img src={p.img} alt={p.alt} loading="lazy" className="h-auto w-40 shrink-0 object-cover sm:w-64" />
@@ -71,7 +126,7 @@ export function ProjectCards({ projects, layout }: { projects: Project[]; layout
               <Badge variant="secondary" className="mt-4 rounded-full bg-[#e3fcef] px-2.5 py-0.5 text-[13px] font-semibold text-[#00684a]">{p.cat}</Badge>
             </div>
           </a>
-        ),
+        )),
       )}
     </div>
   )
