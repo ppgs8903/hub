@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react'
+import { MagicCard } from './ui/magic-card'
+import { BlurFade } from './ui/blur-fade'
+import { HoverCard, HoverCardContent, HoverCardTrigger } from './ui/hover-card'
 import { Link } from '@tanstack/react-router'
 import { ArrowUpRight, ChevronLeft, ChevronRight, LayoutGrid, List, Rows3 } from 'lucide-react'
 import { Badge } from './ui/badge'
@@ -42,10 +45,12 @@ export function LayoutSwitch({ layout, onChange, label }: { layout: Layout; onCh
 }
 
 const wrap: Record<Layout, string> = {
-  grid: 'grid gap-8 sm:grid-cols-2 lg:grid-cols-3',
+  grid: 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3',
   list: 'flex flex-col gap-4',
-  masonry: 'columns-1 gap-8 sm:columns-2 lg:columns-3 [&>*]:mb-8 [&>*]:break-inside-avoid',
+  masonry: 'columns-1 gap-6 sm:columns-2 lg:columns-3 [&>*]:mb-6 [&>*]:break-inside-avoid',
 }
+
+
 
 type Project = { name: string; cat: string; desc: string; url: string; img: string; alt: string }
 
@@ -67,7 +72,7 @@ function ProjectCarouselCell({ projects }: { projects: Project[] }) {
       aria-roledescription="carousel"
       aria-label="Featured projects carousel"
     >
-      <a href={p.url} target="_blank" rel="noopener noreferrer" className="block">
+      <a href={p.url} target="_blank" rel="noopener noreferrer" className="group block">
         <img key={p.name} src={p.img} alt={p.alt} loading="lazy" className="h-52 w-full object-cover transition-opacity duration-500" />
         <div className="p-6">
           <span className="flex items-center justify-between">
@@ -110,7 +115,7 @@ export function ProjectCards({ projects, layout }: { projects: Project[]; layout
         ) : (
         layout === 'list' ? (
           <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="group flex podx-card overflow-hidden">
-            <img src={p.img} alt={p.alt} loading="lazy" className="h-auto w-40 shrink-0 object-cover sm:w-64" />
+            <img src={p.img} alt={p.alt} loading="lazy" className="h-auto transition-transform duration-700 ease-out group-hover:scale-105 w-40 shrink-0 object-cover sm:w-64" />
             <div className="p-6">
               <span className="flex items-center justify-between"><h3 className="text-lg font-medium text-[#001e2b]">{p.name}</h3><ArrowUpRight className="size-4 text-steel" /></span>
               <p className="mt-1 text-sm text-slate">{p.desc}</p>
@@ -118,14 +123,19 @@ export function ProjectCards({ projects, layout }: { projects: Project[]; layout
             </div>
           </a>
         ) : (
-          <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="group block podx-card overflow-hidden">
-            <img src={p.img} alt={p.alt} loading="lazy" className={`w-full object-cover ${layout === 'masonry' ? (i % 3 === 0 ? 'h-64' : i % 3 === 1 ? 'h-40' : 'h-52') : 'h-44'}`} />
+          <BlurFade key={p.name} delay={0.08*(i%3)} inView><MagicCard gradientColor="#00ed64" gradientOpacity={0.14} gradientFrom="#00ed64" gradientTo="#00684a" className="overflow-hidden rounded-xl border-[#e1e5e8] bg-white p-0 shadow-none">
+          <a href={p.url} target="_blank" rel="noopener noreferrer" className="group block">
+            <span className="relative block overflow-hidden">
+              <img src={p.img} alt={p.alt} loading="lazy" className={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 ${layout === 'masonry' ? (i % 3 === 0 ? 'h-64' : i % 3 === 1 ? 'h-40' : 'h-52') : 'h-44'}`} />
+              <span className="absolute bottom-3 left-3 inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-[#00684a] px-3 py-1.5 text-[13px] font-semibold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">Open project <ArrowUpRight className="size-4" /></span>
+            </span>
             <div className="p-6">
-              <span className="flex items-center justify-between"><h3 className="text-lg font-medium text-[#001e2b]">{p.name}</h3><ArrowUpRight className="size-4 text-steel" /></span>
+              <span className="flex items-center justify-between"><h3 className="text-lg font-medium text-[#001e2b]">{p.name}</h3><ArrowUpRight className="size-4 text-steel transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#00684a]" /></span>
               <p className="mt-1 text-sm text-slate">{p.desc}</p>
-              <Badge variant="secondary" className="mt-4 rounded-full bg-[#e3fcef] px-2.5 py-0.5 text-[13px] font-semibold text-[#00684a]">{p.cat}</Badge>
+              <HoverCard openDelay={150}><HoverCardTrigger asChild><span><Badge variant="secondary" className="mt-4 rounded-full bg-[#e3fcef] px-2.5 py-0.5 text-[13px] font-semibold text-[#00684a]">{p.cat}</Badge></span></HoverCardTrigger><HoverCardContent className="w-72"><p className="text-sm font-semibold text-[#001e2b]">{p.name}</p><p className="mt-1 text-sm text-slate">{p.desc}</p><p className="mt-2 text-[13px] font-semibold text-[#00684a]">{p.cat} · Open project</p></HoverCardContent></HoverCard>
             </div>
           </a>
+          </MagicCard></BlurFade>
         )),
       )}
     </div>
@@ -152,7 +162,7 @@ export function PostCards({ posts, layout }: { posts: Post[]; layout: Layout }) 
       {posts.map((post, i) =>
         layout === 'list' ? (
           <Link key={post.slug} to={`/blog/${post.slug}` as never} className="flex podx-card overflow-hidden">
-            <img src={`/hub/assets/${blogImg[post.slug] ?? 'blog-hub.jpg'}`} alt={`Cover image for blog post: ${post.title}`} loading="lazy" className="h-auto w-40 shrink-0 object-cover sm:w-64" />
+            <img src={`/hub/assets/${blogImg[post.slug] ?? 'blog-hub.jpg'}`} alt={`Cover image for blog post: ${post.title}`} loading="lazy" className="h-auto transition-transform duration-700 ease-out group-hover:scale-105 w-40 shrink-0 object-cover sm:w-64" />
             <div className="p-6">
               <p className="text-xs text-steel"><time dateTime={post.date}>{post.date}</time></p>
               <h3 className="mt-2 text-lg font-medium text-balance text-[#001e2b]">{post.title}</h3>
@@ -160,14 +170,19 @@ export function PostCards({ posts, layout }: { posts: Post[]; layout: Layout }) 
             </div>
           </Link>
         ) : (
-          <Link key={post.slug} to={`/blog/${post.slug}` as never} className="block podx-card overflow-hidden">
-            <img src={`/hub/assets/${blogImg[post.slug] ?? 'blog-hub.jpg'}`} alt={`Cover image for blog post: ${post.title}`} loading="lazy" className={`w-full object-cover ${layout === 'masonry' ? (i % 3 === 0 ? 'h-60' : i % 3 === 1 ? 'h-36' : 'h-48') : 'h-40'}`} />
+          <BlurFade key={post.slug} delay={0.08*(i%3)} inView><MagicCard gradientColor="#00ed64" gradientOpacity={0.14} gradientFrom="#00ed64" gradientTo="#00684a" className="overflow-hidden rounded-xl border-[#e1e5e8] bg-white p-0 shadow-none">
+          <Link to={`/blog/${post.slug}` as never} className="group block">
+            <span className="relative block overflow-hidden">
+              <img src={`/hub/assets/${blogImg[post.slug] ?? 'blog-hub.jpg'}`} alt={`Cover image for blog post: ${post.title}`} loading="lazy" className={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 ${layout === 'masonry' ? (i % 3 === 0 ? 'h-60' : i % 3 === 1 ? 'h-36' : 'h-48') : 'h-40'}`} />
+              <span className="absolute bottom-3 left-3 inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-[#00684a] px-3 py-1.5 text-[13px] font-semibold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">Read article <ArrowUpRight className="size-4" /></span>
+            </span>
             <div className="p-6">
               <p className="text-xs text-steel"><time dateTime={post.date}>{post.date}</time></p>
               <h3 className="mt-2 text-lg font-medium text-balance text-[#001e2b]">{post.title}</h3>
               <p className="mt-2 line-clamp-3 text-sm text-slate">{post.desc}</p>
             </div>
           </Link>
+          </MagicCard></BlurFade>
         ),
       )}
     </div>

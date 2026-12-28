@@ -5,6 +5,10 @@ import { Badge } from '../components/ui/badge'
 import { Card, CardDescription, CardTitle } from '../components/ui/card'
 import { Carousel, CarouselItem, CarouselNext, CarouselPrevious } from '../components/ui/carousel'
 import { Marquee } from '../components/magicui/marquee'
+import { MagicCard } from '../components/ui/magic-card'
+import { ShimmerButton } from '../components/ui/shimmer-button'
+import { InteractiveHoverButton } from '../components/ui/interactive-hover-button'
+import { BorderBeam } from '../components/ui/border-beam'
 import { projects, posts, videos } from '../data/hub'
 import { LayoutSwitch, PostCards, ProjectCards, useLayout } from '../components/layout-cards'
 import { jsonLd, seo } from '../lib/seo'
@@ -43,8 +47,8 @@ function Home() {
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-7 text-[#3d4f5b]">{t('hero.sub')}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#projects" className="podx-btn-primary">{t('hero.ctaProjects')} <ArrowRight className="size-4" /></a>
-              <Link to="/blog" className="podx-btn-secondary">{t('hero.ctaBlog')} <BookOpenText className="size-4" /></Link>
+              <ShimmerButton background="#00684a" shimmerColor="#00ed64" className="px-6 py-3 text-sm font-semibold text-white" onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}>{t('hero.ctaProjects')}</ShimmerButton>
+              <Link to="/blog"><InteractiveHoverButton className="border-[#c1ccd6] bg-white px-6 py-3 text-sm text-[#001e2b] [&_.bg-primary]:bg-[#00684a]">{t('hero.ctaBlog')}</InteractiveHoverButton></Link>
             </div>
             <p className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
               <img src="/hub/assets/ae358b2f5ea9.png" alt="ppgs8903 avatar" width={36} height={36} className="size-9 rounded-full border border-[#e1e5e8] object-cover" />
@@ -97,15 +101,15 @@ function Home() {
           <Carousel className="mt-10 w-full">
             {projects.map((p) => (
               <CarouselItem key={p.name} className="pb-1">
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="block h-full">
-                  <Card className="podx-card flex h-full flex-col overflow-hidden shadow-none">
-                    <img src={p.img} alt={p.alt} loading="lazy" decoding="async" className="block h-56 w-full object-cover" />
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="group block h-full">
+                  <MagicCard gradientColor="#00ed64" gradientOpacity={0.14} gradientFrom="#00ed64" gradientTo="#00684a" className="relative flex h-full flex-col overflow-hidden rounded-xl border-[#e1e5e8] bg-white p-0 shadow-none">
+                    <span className="block overflow-hidden"><img src={p.img} alt={p.alt} loading="lazy" decoding="async" className="block h-56 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" /></span><BorderBeam size={90} duration={9} colorFrom="#00ed64" colorTo="#00684a" />
                     <div className="flex flex-1 flex-col p-6">
                       <CardTitle className="text-lg font-medium text-[#001e2b]">{p.name}</CardTitle>
                       <CardDescription className="mt-2 flex-1 text-sm leading-[22px] text-[#3d4f5b]">{p.desc}</CardDescription>
                       <ul className="mt-4 flex flex-wrap gap-1"><li><Badge variant="secondary" className="rounded-full bg-[#e3fcef] px-2.5 py-0.5 text-[13px] font-semibold text-[#00684a]">{p.cat}</Badge></li></ul>
                     </div>
-                  </Card>
+                  </MagicCard>
                 </a>
               </CarouselItem>))}
             <CarouselPrevious className="left-2" /><CarouselNext className="right-2" />
