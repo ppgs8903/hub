@@ -39,7 +39,7 @@ def esc(s):
 def head(title, desc, path, jsonld, prefix=""):
     url = f"{BASE}/{path}" if path else f"{BASE}/"
     return f"""<!DOCTYPE html>
-<html lang="en"><head><title>{esc(title)}</title><meta name="description" content="{esc(desc)}"/><link rel="canonical" href="{url}"/><meta property="og:type" content="website"/><meta property="og:site_name" content="ppgs8903 Hub"/><meta property="og:locale" content="en_US"/><meta property="og:title" content="{esc(title)}"/><meta property="og:description" content="{esc(desc)}"/><meta property="og:url" content="{url}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="{esc(title)}"/><meta name="twitter:description" content="{esc(desc)}"/><script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>{STYLE}<style>.carousel-track{{scrollbar-width:none}}.carousel-track::-webkit-scrollbar{{display:none}}</style><script src="https://cdn.tailwindcss.com"></script>{TWCONFIG}</head>"""
+<html lang="en"><head><title>{esc(title)}</title><meta name="description" content="{esc(desc)}"/><link rel="canonical" href="{url}"/><meta property="og:type" content="website"/><meta property="og:site_name" content="ppgs8903 Hub"/><meta property="og:locale" content="en_US"/><meta property="og:title" content="{esc(title)}"/><meta property="og:description" content="{esc(desc)}"/><meta property="og:url" content="{url}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="{esc(title)}"/><meta name="twitter:description" content="{esc(desc)}"/><script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"/><link rel="icon" sizes="32x32" href="{prefix}assets/favicon-32.png" type="image/png"/><link rel="icon" sizes="16x16" href="{prefix}assets/favicon-16.png" type="image/png"/><link rel="apple-touch-icon" sizes="180x180" href="{prefix}assets/apple-touch-icon.png"/><link rel="manifest" href="{prefix}manifest.webmanifest"/><meta name="theme-color" content="#001e2b"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>{STYLE}<style>body{{font-family:Inter,-apple-system,'Segoe UI','Noto Sans',sans-serif}}.animate-marquee:hover{{animation-play-state:paused}}.lift{{transition:transform .25s ease,box-shadow .25s ease}}.lift:hover{{transform:translateY(-4px);box-shadow:0 14px 28px -10px rgba(0,30,43,.22)}}.carousel-track{{scrollbar-width:none}}.carousel-track::-webkit-scrollbar{{display:none}}</style><script src="https://cdn.tailwindcss.com"></script>{TWCONFIG}</head>"""
 
 
 def header(active, prefix=""):
@@ -68,21 +68,33 @@ def project_card(p, prefix=""):
     img = ""
     if p["img"]:
         src = prefix + "assets/" + os.path.basename(p["img"])
-        img = f'<img class="w-full h-40 object-cover" src="{src}" alt="{esc(p["alt"])}" loading="lazy"/>'
+        img = f'<img class="w-full h-44 object-cover" src="{src}" alt="{esc(p["alt"])}" loading="lazy"/>'
     else:
-        img = (f'<div class="w-full h-40 bg-surface-feature flex items-center justify-center">'
+        img = (f'<div class="w-full h-44 bg-surface-feature flex items-center justify-center">'
                f'<span class="material-symbols-outlined text-[56px] text-primary">{ICONS.get(p["cat"], "apps")}</span></div>')
-    return f"""<article class="bg-surface-container-lowest rounded-xl border border-hairline overflow-hidden hover:shadow-[0px_4px_12px_rgba(0,30,43,0.08)] transition-shadow flex flex-col">{img}<div class="p-space-lg flex flex-col gap-2 flex-1"><div class="flex items-center justify-between"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-feature text-[#00684a] text-caption font-semibold">{esc(p["cat"])}</span><span class="material-symbols-outlined text-[20px] text-primary">{ICONS.get(p["cat"], "apps")}</span></div><h3 class="font-heading-4 text-heading-4 text-[#001e2b]">{esc(p["name"])}</h3><p class="font-body-sm text-body-sm text-text-secondary flex-1">{esc(p["desc"])}</p><a class="inline-flex items-center gap-1 font-button-md text-button-md text-[#00684a] hover:underline" href="{esc(p["url"])}">Open project<span class="material-symbols-outlined text-[16px]">arrow_forward</span></a></div></article>"""
+    return f"""<article class="lift bg-surface-container-lowest rounded-xl border border-hairline overflow-hidden flex flex-col h-full">{img}<div class="p-space-lg flex flex-col gap-2 flex-1"><div class="flex items-center justify-between"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-feature text-[#00684a] text-caption font-semibold">{esc(p["cat"])}</span><span class="material-symbols-outlined text-[20px] text-primary">{ICONS.get(p["cat"], "apps")}</span></div><h3 class="font-heading-4 text-heading-4 text-[#001e2b]">{esc(p["name"])}</h3><p class="font-body-sm text-body-sm text-text-secondary flex-1">{esc(p["desc"])}</p><a class="inline-flex items-center gap-1 font-button-md text-button-md text-[#00684a] hover:underline" href="{esc(p["url"])}">Open project<span class="material-symbols-outlined text-[16px]">arrow_forward</span></a></div></article>"""
+
+
+POST_IMG = {"ai-coding-agents-claude-code-codex-mcp-workflow": "blog-ai-agents.jpg",
+ "md2x-articles-import-markdown-to-x": "blog-md2x.jpg",
+ "postlingo-translate-reddit-in-place": "blog-postlingo.jpg",
+ "pow-arcade-mini-game-collection": "blog-pow.jpg",
+ "logicoracly-iphone-app-and-console": "blog-logicoracly.jpg",
+ "certfolio-static-showcase-tanstack-start": "blog-certfolio.jpg",
+ "youtube-behind-the-scenes-storytelling": "blog-youtube.jpg",
+ "creator-topic-radar-japan-trends": "blog-radar.jpg",
+ "hub-architecture-tanstack-magic-ui": "blog-hub.jpg"}
 
 
 def post_card(p, prefix=""):
     tags = "".join(f'<span class="px-2.5 py-0.5 rounded-full bg-surface-soft text-text-secondary text-caption font-semibold">{esc(t)}</span>' for t in p["tags"])
-    return f"""<article class="bg-surface-container-lowest rounded-xl border border-hairline p-space-lg hover:shadow-[0px_4px_12px_rgba(0,30,43,0.08)] transition-shadow flex flex-col gap-3"><div class="flex items-center gap-2 font-caption text-caption text-text-muted"><span class="material-symbols-outlined text-[16px] text-primary">article</span><time datetime="{p["date"]}">{p["date"]}</time></div><h3 class="font-heading-4 text-heading-4 text-[#001e2b]"><a class="hover:text-primary transition-colors" href="{prefix}blog/{p["slug"]}.html">{esc(p["title"])}</a></h3><p class="font-body-sm text-body-sm text-text-secondary flex-1">{esc(p["desc"])}</p><div class="flex flex-wrap gap-1.5">{tags}</div></article>"""
+    img = POST_IMG.get(p["slug"], "blog-hub.jpg")
+    return f"""<article class="lift bg-surface-container-lowest rounded-xl border border-hairline overflow-hidden flex flex-col h-full"><a href="{prefix}blog/{p["slug"]}.html"><img class="w-full h-40 object-cover" src="{prefix}assets/{img}" alt="Cover image for blog post: {esc(p["title"])}" loading="lazy"/></a><div class="p-space-lg flex flex-col gap-3 flex-1"><div class="flex items-center gap-2 font-caption text-caption text-text-muted"><span class="material-symbols-outlined text-[16px] text-primary">article</span><time datetime="{p["date"]}">{p["date"]}</time></div><h3 class="font-heading-4 text-heading-4 text-[#001e2b]"><a class="hover:text-primary transition-colors" href="{prefix}blog/{p["slug"]}.html">{esc(p["title"])}</a></h3><p class="font-body-sm text-body-sm text-text-secondary flex-1">{esc(p["desc"])}</p><div class="flex flex-wrap gap-1.5">{tags}</div></div></article>"""
 
 
 def section_head(kicker, title, sub=""):
     s = f'<p class="font-subtitle text-subtitle text-text-secondary max-w-2xl mx-auto">{esc(sub)}</p>' if sub else ""
-    return f"""<div class="text-center space-y-3 mb-10"><span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-feature shadow-sm"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-micro-uppercase text-micro-uppercase text-[#00684a] tracking-wider font-semibold">{esc(kicker)}</span></span><h2 class="font-heading-2 text-heading-2 text-[#001e2b]">{esc(title)}</h2>{s}</div>"""
+    return f"""<div class="text-center space-y-2 mb-7"><span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-feature shadow-sm"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-micro-uppercase text-micro-uppercase text-[#00684a] tracking-wider font-semibold">{esc(kicker)}</span></span><h2 class="font-heading-2 text-heading-2 text-[#001e2b]">{esc(title)}</h2>{s}</div>"""
 
 
 def index_page():
@@ -105,9 +117,13 @@ def index_page():
     cards = "".join(f'<div class="snap-start shrink-0 w-[85%] sm:w-[46%] lg:w-[31.5%]">{project_card(p)}</div>' for p in PROJECTS)
     grid = "".join(project_card(p) for p in PROJECTS)
     posts = "".join(post_card(p) for p in POSTS[:3])
-    vids = "".join(
-        f'<a class="flex items-center gap-3 p-4 rounded-xl bg-surface-container-lowest border border-hairline hover:shadow-[0px_4px_12px_rgba(0,30,43,0.08)] transition-shadow" href="{esc(u)}"><span class="w-10 h-10 shrink-0 rounded-full bg-[#001e2b] flex items-center justify-center"><span class="material-symbols-outlined text-primary-container text-[22px]">play_arrow</span></span><span class="font-body-md text-body-md text-[#001e2b]">{esc(t)}</span></a>'
-        for t, u in VIDEOS)
+    def vid(t, u):
+        vid_id = u.split("v=")[-1]
+        return (f'<a class="lift block rounded-xl bg-surface-container-lowest border border-hairline overflow-hidden" href="{esc(u)}">'
+                f'<span class="relative block"><img class="w-full h-44 object-cover" src="https://i.ytimg.com/vi/{vid_id}/hqdefault.jpg" alt="YouTube thumbnail: {esc(t)}" loading="lazy"/>'
+                f'<span class="absolute inset-0 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-[#001e2b]/85 flex items-center justify-center"><span class="material-symbols-outlined text-primary-container text-[28px]">play_arrow</span></span></span></span>'
+                f'<span class="block p-space-lg font-body-md text-body-md text-[#001e2b]">{esc(t)}</span></a>')
+    vids = "".join(vid(t, u) for t, u in VIDEOS)
     skill_rows = "".join(
         f'<div class="flex items-center justify-between py-2 border-b border-hairline last:border-0"><span class="font-body-sm text-body-sm text-text-secondary">{esc(k)}</span><span class="font-button-md text-button-md text-[#001e2b]">{esc(v)}</span></div>'
         for k, v in [("AI coding agents", "Claude Code · Codex · MCP"),
@@ -116,7 +132,7 @@ def index_page():
                      ("Projects collected", str(len(PROJECTS))),
                      ("Blog posts", str(len(POSTS)))])
     body = f"""
-<section class="relative w-full overflow-hidden bg-surface-container-lowest pt-6 pb-20">
+<section class="relative w-full overflow-hidden bg-surface-container-lowest pt-4 pb-12">
 <div class="absolute inset-0 pointer-events-none opacity-40"><div class="absolute -top-32 right-10 w-[580px] h-[580px] rounded-full bg-gradient-to-br from-secondary-fixed/20 via-surface-feature/10 to-transparent blur-lg"></div><div class="absolute top-80 -left-20 w-[420px] h-[420px] rounded-full bg-gradient-to-tr from-primary-container/15 via-tertiary-fixed/15 to-transparent blur-lg"></div></div>
 <div class="w-full max-w-[1280px] mx-auto px-gutter relative z-10">
 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-feature shadow-sm mb-6"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-micro-uppercase text-micro-uppercase text-[#00684a] tracking-wider font-semibold">★ ppgs8903 · Personal Hub · Projects, Blog &amp; Videos</span></div>
@@ -141,32 +157,33 @@ def index_page():
 </div></div></section>
 <section class="w-full bg-[#001e2b] text-on-tertiary py-3 overflow-hidden shadow-inner"><div class="w-full overflow-hidden flex items-center"><div class="animate-marquee flex items-center gap-8 whitespace-nowrap text-caption font-caption text-tertiary-fixed">{marquee_items}{marquee_items}</div></div></section>
 <section class="w-full bg-surface-subtle py-6 overflow-hidden"><div class="w-full overflow-hidden flex items-center"><div class="animate-marquee flex items-center gap-12 whitespace-nowrap opacity-80 hover:opacity-100 transition-opacity">{skill_items}{skill_items}</div></div></section>
-<section class="w-full py-20 bg-surface-container-lowest"><div class="w-full max-w-[1280px] mx-auto px-gutter">
+<section class="w-full py-14 bg-surface-container-lowest"><div class="w-full max-w-[1280px] mx-auto px-gutter">
 {section_head("Featured Projects", "Carousel: every project, one swipe", "Games, extensions, an iPhone app, a showcase site, and a YouTube channel.")}
 <div class="flex items-center justify-end gap-2 mb-4"><button id="car-prev" aria-label="Previous projects" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-hairline-strong text-[#001e2b] flex items-center justify-center hover:bg-surface-soft transition-colors"><span class="material-symbols-outlined">arrow_back</span></button><button id="car-next" aria-label="Next projects" class="w-10 h-10 rounded-full bg-primary-container text-on-tertiary-fixed flex items-center justify-center hover:bg-[#00b545] transition-colors"><span class="material-symbols-outlined">arrow_forward</span></button></div>
 <div id="carousel" class="carousel-track flex gap-6 overflow-x-auto snap-x snap-mandatory pb-2">{cards}</div>
-<script>const c=document.getElementById('carousel');document.getElementById('car-next').onclick=()=>c.scrollBy({{left:c.clientWidth*0.8,behavior:'smooth'}});document.getElementById('car-prev').onclick=()=>c.scrollBy({{left:-c.clientWidth*0.8,behavior:'smooth'}});</script>
+<div class="h-1.5 rounded-full bg-surface-soft mt-3 overflow-hidden"><div id="car-bar" class="h-full bg-primary-container rounded-full" style="width:12%"></div></div>
+<script>const c=document.getElementById('carousel'),bar=document.getElementById('car-bar');const step=()=>c.clientWidth*0.8;document.getElementById('car-next').onclick=()=>c.scrollBy({{left:step(),behavior:'smooth'}});document.getElementById('car-prev').onclick=()=>c.scrollBy({{left:-step(),behavior:'smooth'}});c.onscroll=()=>{{const m=c.scrollWidth-c.clientWidth;bar.style.width=(12+88*(m?c.scrollLeft/m:0))+'%'}};let auto=setInterval(()=>{{if(c.scrollLeft>=c.scrollWidth-c.clientWidth-8)c.scrollTo({{left:0,behavior:'smooth'}});else c.scrollBy({{left:step(),behavior:'smooth'}})}},4200);c.onpointerenter=()=>clearInterval(auto);</script>
 </div></section>
-<section class="w-full py-16 bg-surface-subtle"><div class="w-full max-w-[1280px] mx-auto px-gutter"><div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter text-center">
-<div><div class="font-heading-1 text-heading-1 text-primary">{len(PROJECTS)}</div><p class="font-body-sm text-body-sm text-text-secondary">Projects collected</p></div>
-<div><div class="font-heading-1 text-heading-1 text-primary">{len(POSTS)}</div><p class="font-body-sm text-body-sm text-text-secondary">Blog posts</p></div>
-<div><div class="font-heading-1 text-heading-1 text-primary">{len(SKILLS)}</div><p class="font-body-sm text-body-sm text-text-secondary">Skills in the stack</p></div>
-<div><div class="font-heading-1 text-heading-1 text-primary">1</div><p class="font-body-sm text-body-sm text-text-secondary">Hub for everything</p></div>
+<section class="w-full py-10 bg-surface-subtle"><div class="w-full max-w-[1280px] mx-auto px-gutter"><div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter text-center">
+<div class="bg-surface-container-lowest border border-hairline rounded-xl py-6 px-4"><div class="font-heading-1 text-heading-1 text-primary">{len(PROJECTS)}</div><p class="font-body-sm text-body-sm text-text-secondary">Projects collected</p></div>
+<div class="bg-surface-container-lowest border border-hairline rounded-xl py-6 px-4"><div class="font-heading-1 text-heading-1 text-primary">{len(POSTS)}</div><p class="font-body-sm text-body-sm text-text-secondary">Blog posts</p></div>
+<div class="bg-surface-container-lowest border border-hairline rounded-xl py-6 px-4"><div class="font-heading-1 text-heading-1 text-primary">{len(SKILLS)}</div><p class="font-body-sm text-body-sm text-text-secondary">Skills in the stack</p></div>
+<div class="bg-surface-container-lowest border border-hairline rounded-xl py-6 px-4"><div class="font-heading-1 text-heading-1 text-primary">1</div><p class="font-body-sm text-body-sm text-text-secondary">Hub for everything</p></div>
 </div></div></section>
-<section class="w-full py-20 bg-surface-container-lowest"><div class="w-full max-w-[1280px] mx-auto px-gutter">
+<section class="w-full py-14 bg-surface-container-lowest"><div class="w-full max-w-[1280px] mx-auto px-gutter">
 {section_head("All Projects", "The full collection", "Each project keeps its own site; this hub is the index.")}
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">{grid}</div>
 </div></section>
-<section class="w-full py-20 bg-surface-subtle"><div class="w-full max-w-[1280px] mx-auto px-gutter">
+<section class="w-full py-14 bg-surface-subtle"><div class="w-full max-w-[1280px] mx-auto px-gutter">
 {section_head("Latest Blog Posts", "Notes on building with AI agents", "Real projects, real workflows, no invented numbers.")}
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">{posts}</div>
 <div class="text-center mt-10"><a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-surface-container-lowest text-[#001e2b] font-button-md text-button-md shadow-sm hover:shadow-md hover:bg-surface-soft transition-all" href="blog.html"><span>All blog posts</span><span class="material-symbols-outlined text-[18px] text-primary">arrow_forward</span></a></div>
 </div></section>
-<section class="w-full py-20 bg-surface-container-lowest"><div class="w-full max-w-[1280px] mx-auto px-gutter">
+<section class="w-full py-14 bg-surface-container-lowest"><div class="w-full max-w-[1280px] mx-auto px-gutter">
 {section_head("YouTube · 世界有點料", "Latest videos", "Traditional-Chinese stories behind anime, games, and brands.")}
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">{vids}</div>
 </div></section>
-<section class="w-full py-20 bg-surface-subtle"><div class="w-full max-w-[1280px] mx-auto px-gutter"><div class="rounded-xl bg-[#001e2b] px-gutter py-16 text-center relative overflow-hidden">
+<section class="w-full py-14 bg-surface-subtle"><div class="w-full max-w-[1280px] mx-auto px-gutter"><div class="rounded-xl bg-[#001e2b] px-gutter py-16 text-center relative overflow-hidden">
 <h2 class="font-heading-1 text-heading-1 text-white max-w-2xl mx-auto">See everything in one place.</h2>
 <p class="font-subtitle text-subtitle text-tertiary-fixed max-w-xl mx-auto mt-4">Projects, blog posts, and videos — collected, indexed, and kept current.</p>
 <div class="flex flex-wrap justify-center gap-4 mt-8"><a class="relative overflow-hidden inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary-container text-on-tertiary-fixed font-button-md text-button-md shadow-[0_4px_16px_rgba(0,237,100,0.35)] hover:bg-[#00b545] transition-all" href="projects.html"><span class="relative z-10 font-bold">Browse projects</span><div class="absolute inset-0 animate-shimmer pointer-events-none"></div></a><a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-transparent border border-tertiary-fixed-dim text-white font-button-md text-button-md hover:bg-white/10 transition-all" href="https://github.com/ppgs8903">GitHub profile</a></div>
@@ -182,7 +199,7 @@ def projects_page():
           "hasPart": [{"@type": "CreativeWork", "name": p["name"], "url": p["url"],
                        "description": p["desc"]} for p in PROJECTS]}
     grid = "".join(project_card(p) for p in PROJECTS)
-    body = f"""<section class="w-full py-20 bg-surface-container-lowest"><div class="w-full max-w-[1280px] mx-auto px-gutter">
+    body = f"""<section class="w-full py-14 bg-surface-container-lowest"><div class="w-full max-w-[1280px] mx-auto px-gutter">
 {section_head("All Projects", "Every project, collected", "Games, browser extensions, an iPhone app, showcase sites, and a YouTube channel.")}
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">{grid}</div>
 </div></section>"""
@@ -198,7 +215,7 @@ def blog_page():
                         "url": f"{BASE}/blog/{p['slug']}.html", "datePublished": p["date"]}
                        for p in POSTS]}
     grid = "".join(post_card(p) for p in POSTS)
-    body = f"""<section class="w-full py-20 bg-surface-container-lowest"><div class="w-full max-w-[1280px] mx-auto px-gutter">
+    body = f"""<section class="w-full py-14 bg-surface-container-lowest"><div class="w-full max-w-[1280px] mx-auto px-gutter">
 {section_head("Blog", "Notes on building with AI coding agents", "Claude Code, Codex, MCP, TypeScript, Java, Docker, and Cloudflare — from real projects.")}
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">{grid}</div>
 </div></section>"""
@@ -224,7 +241,7 @@ def post_page(p):
     tags = "".join(f'<span class="px-2.5 py-0.5 rounded-full bg-surface-feature text-[#00684a] text-caption font-semibold">{esc(t)}</span>' for t in p["tags"])
     others = "".join(post_card(o, prefix="../") for o in POSTS if o["slug"] != p["slug"])[:0]
     rel = "".join(post_card(o, prefix="../") for o in [x for x in POSTS if x["slug"] != p["slug"]][:3])
-    body = f"""<section class="w-full py-20 bg-surface-container-lowest"><article class="w-full max-w-[800px] mx-auto px-gutter">
+    body = f"""<section class="w-full py-14 bg-surface-container-lowest"><article class="w-full max-w-[800px] mx-auto px-gutter">
 <nav class="font-caption text-caption text-text-muted mb-6"><a class="hover:text-primary" href="../index.html">Home</a> / <a class="hover:text-primary" href="../blog.html">Blog</a> / <span class="text-[#001e2b]">{esc(p["title"])}</span></nav>
 <h1 class="font-heading-1 text-heading-1 text-[#001e2b]">{esc(p["title"])}</h1>
 <div class="flex flex-wrap items-center gap-3 mt-5"><time class="font-caption text-caption text-text-muted" datetime="{p["date"]}">{p["date"]}</time>{tags}</div>
@@ -241,7 +258,7 @@ def post_page(p):
 
 
 def not_found():
-    body = """<section class="w-full py-20 bg-surface-container-lowest"><div class="w-full max-w-[800px] mx-auto px-gutter text-center space-y-6">
+    body = """<section class="w-full py-14 bg-surface-container-lowest"><div class="w-full max-w-[800px] mx-auto px-gutter text-center space-y-6">
 <h1 class="font-heading-1 text-heading-1 text-[#001e2b]">Page not found</h1>
 <p class="font-subtitle text-subtitle text-text-secondary">This page does not exist. Head back to the hub for projects, blog posts, and videos.</p>
 <a class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary-container text-on-tertiary-fixed font-button-md text-button-md hover:bg-[#00b545] transition-all" href="index.html">Back to hub</a>
@@ -265,6 +282,11 @@ def main():
         os.makedirs(os.path.dirname(fp), exist_ok=True)
         open(fp, "w").write(content)
     open(os.path.join(SITE, ".nojekyll"), "w").write("")
+    manifest = {"name": "ppgs8903 Hub", "short_name": "Hub", "start_url": "/hub/",
+                "display": "standalone", "background_color": "#001e2b", "theme_color": "#001e2b",
+                "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                          {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+    open(os.path.join(SITE, "manifest.webmanifest"), "w").write(json.dumps(manifest))
     urls = ["", "projects.html", "blog.html"] + [f"blog/{p['slug']}.html" for p in POSTS]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
