@@ -1,0 +1,201 @@
+@font-face{font-family:'Inter';src:url('/hub/fonts/inter-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url('/hub/fonts/plus-jakarta-var.woff2') format('woff2');font-weight:200 800;font-display:swap}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spacing:-0.02em}
+/* Inter is loaded from the document head (preconnect + display=swap) — see __root.tsx. */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Certfolio theme — strictly the selected Vercel DESIGN.md tokens
+ * (project root DESIGN.md, from VoltAgent/awesome-design-md).
+ * shadcn CSS variables and Magic UI effect colors all derive from these.
+ */
+:root {
+  --notion-primary: #00684a;
+  --notion-primary-pressed: #00513a;
+  --notion-primary-deep: #001e2b;
+  --notion-brand-navy: #001e2b;
+  --notion-brand-navy-deep: #001e2b;
+  --notion-brand-navy-mid: #023430;
+  --notion-link-blue: #00684a;
+  --notion-brand-orange: #4d4d4d;
+  --notion-brand-pink: #888888;
+  --notion-brand-purple: #171717;
+  --notion-brand-purple-300: #a1a1a1;
+  --notion-brand-teal: #4d4d4d;
+  --notion-brand-green: #00ed64;
+  --notion-brand-yellow: #ebebeb;
+  --notion-brand-brown: #171717;
+  --notion-tint-peach: #fff4e5;
+  --notion-tint-rose: #f5f5f5;
+  --notion-tint-mint: #e3fcef;
+  --notion-tint-lavender: #f5f5f5;
+  --notion-tint-sky: #e3fcef;
+  --notion-tint-yellow: #f5f5f5;
+  --notion-tint-cream: #fafafa;
+  --notion-canvas: #f9fbfa;
+  --notion-surface: #f9fbfa;
+  --notion-surface-soft: #ffffff;
+  --notion-hairline: #ebebeb;
+  --notion-ink: #171717;
+  --notion-charcoal: #171717;
+  --notion-slate: #4d4d4d;
+  --notion-steel: #888888;
+  --notion-on-dark-muted: #a1a1a1;
+
+  /* shadcn variables, mapped from the Vercel tokens above */
+  --radius: 0.75rem;
+  --background: var(--notion-canvas);
+  --foreground: var(--notion-ink);
+  --card: var(--notion-canvas);
+  --card-foreground: var(--notion-ink);
+  --popover: var(--notion-canvas);
+  --popover-foreground: var(--notion-ink);
+  --primary: var(--notion-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--notion-surface);
+  --secondary-foreground: var(--notion-charcoal);
+  --muted: var(--notion-surface);
+  --muted-foreground: var(--notion-slate);
+  --accent: var(--notion-tint-lavender);
+  --accent-foreground: var(--notion-primary-pressed);
+  --destructive: #ee0000;
+  --border: var(--notion-hairline);
+  --input: var(--notion-hairline);
+  --ring: var(--notion-primary);
+}
+
+@theme inline {
+  --font-sans: Inter, 'Hiragino Sans', 'Noto Sans SC', 'Noto Sans JP', system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-pressed: var(--notion-primary-pressed);
+  --color-primary-deep: var(--notion-primary-deep);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-link: var(--notion-link-blue);
+  --color-brand-navy: var(--notion-brand-navy);
+  --color-brand-navy-deep: var(--notion-brand-navy-deep);
+  --color-brand-navy-mid: var(--notion-brand-navy-mid);
+  --color-brand-orange: var(--notion-brand-orange);
+  --color-brand-pink: var(--notion-brand-pink);
+  --color-brand-purple: var(--notion-brand-purple);
+  --color-brand-purple-300: var(--notion-brand-purple-300);
+  --color-brand-teal: var(--notion-brand-teal);
+  --color-brand-green: var(--notion-brand-green);
+  --color-brand-yellow: var(--notion-brand-yellow);
+  --color-brand-brown: var(--notion-brand-brown);
+  --color-tint-peach: var(--notion-tint-peach);
+  --color-tint-rose: var(--notion-tint-rose);
+  --color-tint-mint: var(--notion-tint-mint);
+  --color-tint-lavender: var(--notion-tint-lavender);
+  --color-tint-sky: var(--notion-tint-sky);
+  --color-tint-yellow: var(--notion-tint-yellow);
+  --color-tint-cream: var(--notion-tint-cream);
+  --color-surface: var(--notion-surface);
+  --color-surface-soft: var(--notion-surface-soft);
+  --color-charcoal: var(--notion-charcoal);
+  --color-slate: var(--notion-slate);
+  --color-steel: var(--notion-steel);
+  --color-on-dark-muted: var(--notion-on-dark-muted);
+  --animate-gradient: gradient 8s linear infinite;
+  --animate-marquee: marquee var(--duration) linear infinite;
+  @keyframes gradient {
+    to {
+      background-position: var(--bg-size) 0;
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    line-height: 1.6;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Dark theme (AnimatedThemeToggler) — Vercel black based */
+.dark {
+  --background: #171717;
+  --foreground: #fafafa;
+  --card: #111111;
+  --card-foreground: #fafafa;
+  --popover: #111111;
+  --popover-foreground: #fafafa;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #fafafa;
+  --muted: #1a1a1a;
+  --muted-foreground: #a1a1a1;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --border: rgba(255, 255, 255, 0.14);
+  --input: rgba(255, 255, 255, 0.14);
+}
+.dark body {
+  background: #000000;
+  color: #fafafa;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@keyframes shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes confetti {
+  to {
+    transform: translateY(105vh) rotate(540deg);
+    opacity: 0.2;
+  }
+}

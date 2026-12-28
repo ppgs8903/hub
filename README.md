@@ -1,17 +1,12 @@
 # ppgs8903 Hub
 
-Personal hub: projects, blog, and videos in one place.
+Personal hub: projects, blog, and videos. TanStack Start static prerender, React, shadcn/ui, Magic UI (marquee, carousel), React Bits BlurText, Zustand, i18n. Light theme with green accents.
+
 Live: https://ppgs8903.github.io/hub/
 
-Built on the podx-seo base: pure static HTML, no framework, Tailwind CDN
-with the Podxero Enterprise GEO design tokens (see DESIGN.md).
-GitHub Pages deploys via Actions.
+## Develop
 
-- `tools/build_site.py` — generates `site/` from `tools/data.json`
-- `src/assets/` — project images
-- `site/` — build output, do not hand-edit
-
-```bash
-python3 tools/build_site.py
-cd site && python3 -m http.server 8899
+```sh
+npm ci
+npm run build
 ```
