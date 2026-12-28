@@ -28,16 +28,16 @@ function Home() {
   const { t } = useTranslation()
   return (
     <main id="main" className="mx-auto w-full max-w-6xl px-6">
-      <section id="hero" className="relative overflow-hidden py-16 text-center sm:py-24">
+      <section id="hero" className="relative overflow-hidden rounded-b-[2rem] bg-[#001E2B] px-6 py-16 text-center text-white sm:py-24">
         <DotPattern className="[mask-image:radial-gradient(600px_circle_at_center,white,transparent)]" />
         <div className="relative mx-auto flex max-w-3xl flex-col items-center">
           <img src="/hub/assets/ae358b2f5ea9.png" alt="ppgs8903 avatar" width={96} height={96} className="mb-6 size-24 rounded-full border-4 border-tint-mint object-cover" />
           <BlurFade delay={0.04}><h1 className="text-4xl font-bold tracking-tighter text-balance sm:text-6xl">{t('hero.title')}</h1></BlurFade>
-          <BlurText key={t('hero.sub')} text={t('hero.sub')} animateBy="words" direction="top" delay={25} className="mt-5 max-w-2xl justify-center text-base text-balance text-slate sm:text-lg" />
+          <BlurText key={t('hero.sub')} text={t('hero.sub')} animateBy="words" direction="top" delay={25} className="mt-5 max-w-2xl justify-center text-base text-balance text-[#C3E7D5] sm:text-lg" />
           <BlurFade delay={0.16}>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Button asChild size="lg"><a href="#projects">{t('hero.ctaProjects')} <ArrowRight /></a></Button>
-              <Button asChild size="lg" variant="outline"><Link to="/blog">{t('hero.ctaBlog')} <BookOpenText /></Link></Button>
+              <Button asChild size="lg" className="bg-[#00ED64] text-[#001E2B] hover:bg-[#00ED64]/90"><a href="#projects">{t('hero.ctaProjects')} <ArrowRight /></a></Button>
+              <Button asChild size="lg" variant="outline" className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"><Link to="/blog">{t('hero.ctaBlog')} <BookOpenText /></Link></Button>
             </div>
           </BlurFade>
           <BlurFade delay={0.2}>
@@ -50,7 +50,7 @@ function Home() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-2" aria-label={t('sections.skills')}>
             {skills.map(([f, alt]) => <img key={f} src={`/hub/assets/${f}`} alt={alt} title={alt} width={28} height={28} loading="lazy" className="size-7 object-contain" />)}
           </div>
-          <p className="mt-6 flex gap-4 text-sm font-medium">
+          <p className="mt-6 flex gap-4 text-sm font-medium [&_a]:text-[#00ED64]">
             <a className="text-link hover:underline" href="https://github.com/ppgs8903" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a className="text-link hover:underline" href="https://www.youtube.com/@%E4%B8%96%E7%95%8C%E6%9C%89%E9%BB%9E%E6%96%99" target="_blank" rel="noopener noreferrer">YouTube 世界有點料</a>
           </p>

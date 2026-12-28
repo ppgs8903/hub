@@ -10,30 +10,30 @@
  * shadcn CSS variables and Magic UI effect colors all derive from these.
  */
 :root {
-  --notion-primary: #1a7f37;
-  --notion-primary-pressed: #146c2e;
-  --notion-primary-deep: #0f5132;
-  --notion-brand-navy: #14532d;
-  --notion-brand-navy-deep: #052e16;
-  --notion-brand-navy-mid: #166534;
-  --notion-link-blue: #1a7f37;
+  --notion-primary: #00684a;
+  --notion-primary-pressed: #00513a;
+  --notion-primary-deep: #001e2b;
+  --notion-brand-navy: #001e2b;
+  --notion-brand-navy-deep: #001e2b;
+  --notion-brand-navy-mid: #023430;
+  --notion-link-blue: #00684a;
   --notion-brand-orange: #4d4d4d;
   --notion-brand-pink: #888888;
   --notion-brand-purple: #171717;
   --notion-brand-purple-300: #a1a1a1;
   --notion-brand-teal: #4d4d4d;
-  --notion-brand-green: #2da44e;
+  --notion-brand-green: #00ed64;
   --notion-brand-yellow: #ebebeb;
   --notion-brand-brown: #171717;
   --notion-tint-peach: #fff4e5;
   --notion-tint-rose: #f5f5f5;
-  --notion-tint-mint: #e6f4ea;
+  --notion-tint-mint: #e3fcef;
   --notion-tint-lavender: #f5f5f5;
-  --notion-tint-sky: #e8f5e9;
+  --notion-tint-sky: #e3fcef;
   --notion-tint-yellow: #f5f5f5;
   --notion-tint-cream: #fafafa;
-  --notion-canvas: #ffffff;
-  --notion-surface: #f6fef9;
+  --notion-canvas: #f9fbfa;
+  --notion-surface: #f9fbfa;
   --notion-surface-soft: #ffffff;
   --notion-hairline: #ebebeb;
   --notion-ink: #171717;
@@ -43,7 +43,7 @@
   --notion-on-dark-muted: #a1a1a1;
 
   /* shadcn variables, mapped from the Vercel tokens above */
-  --radius: 0.5rem;
+  --radius: 0.75rem;
   --background: var(--notion-canvas);
   --foreground: var(--notion-ink);
   --card: var(--notion-canvas);
