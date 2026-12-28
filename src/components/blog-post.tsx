@@ -10,21 +10,21 @@ export function BlogPost({ post }: { post: Post }) {
       <BlurFade delay={0.04}>
         <article className="mt-8">
           <p className="text-sm text-steel"><time dateTime={post.date}>{post.date}</time> · by ppgs8903, full-stack developer</p>
-          <h1 className="mt-3 text-4xl font-bold tracking-tighter text-balance">{post.title}</h1>
+          <h1 className="mt-3 text-4xl font-medium tracking-[-0.5px] text-[#001e2b] text-balance">{post.title}</h1>
           <p className="mt-4 text-lg text-slate">{post.desc}</p>
           <ul className="mt-4 flex flex-wrap gap-1">{post.tags.map((tag) => <li key={tag}><Badge variant="secondary">{tag}</Badge></li>)}</ul>
           {post.sections.map(([h, paras]) => (
             <section key={h} className="mt-10">
-              <h2 className="text-2xl font-bold tracking-tight">{h}</h2>
+              <h2 className="text-[28px] leading-9 font-medium text-[#001e2b]">{h}</h2>
               {paras.map((p) => <p key={p.slice(0, 24)} className="mt-3 leading-relaxed text-slate">{p}</p>)}
             </section>
           ))}
         </article>
       </BlurFade>
       <section className="mt-16 border-t pt-10">
-        <h2 className="text-xl font-bold">Projects on this hub</h2>
+        <h2 className="text-[22px] leading-[30px] font-medium text-[#001e2b]">Projects on this hub</h2>
         <ul className="mt-4 flex flex-wrap gap-2">{projects.map((p) => <li key={p.name}><a href={p.url} target="_blank" rel="noopener noreferrer" className="rounded-full border bg-surface px-3 py-1 text-sm hover:text-primary">{p.name}</a></li>)}</ul>
-        <h2 className="mt-10 text-xl font-bold">More from the blog</h2>
+        <h2 className="mt-10 text-[22px] leading-[30px] font-medium text-[#001e2b]">More from the blog</h2>
         <ul className="mt-4 space-y-3">{related.map((p) => <li key={p.slug}><Link to={`/blog/${p.slug}` as never} className="font-medium text-link hover:underline">{p.title}</Link></li>)}</ul>
       </section>
     </main>

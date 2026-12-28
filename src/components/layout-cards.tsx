@@ -25,14 +25,14 @@ export function LayoutSwitch({ layout, onChange, label }: { layout: Layout; onCh
     ['masonry', Rows3, 'Masonry'],
   ]
   return (
-    <div className="inline-flex rounded-full border bg-card p-1" role="group" aria-label={label}>
+    <div className="inline-flex rounded-full border border-[#e1e5e8] bg-white p-1" role="group" aria-label={label}>
       {opts.map(([value, Icon, text]) => (
         <button
           key={value}
           type="button"
           aria-pressed={layout === value}
           onClick={() => onChange(value)}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${layout === value ? 'bg-[#00ED64] text-[#001E2B]' : 'text-slate hover:text-foreground'}`}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${layout === value ? 'bg-[#00684a] text-white' : 'text-slate hover:text-foreground'}`}
         >
           <Icon className="size-4" /> {text}
         </button>
@@ -42,9 +42,9 @@ export function LayoutSwitch({ layout, onChange, label }: { layout: Layout; onCh
 }
 
 const wrap: Record<Layout, string> = {
-  grid: 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3',
+  grid: 'grid gap-8 sm:grid-cols-2 lg:grid-cols-3',
   list: 'flex flex-col gap-4',
-  masonry: 'columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5 [&>*]:break-inside-avoid',
+  masonry: 'columns-1 gap-8 sm:columns-2 lg:columns-3 [&>*]:mb-8 [&>*]:break-inside-avoid',
 }
 
 type Project = { name: string; cat: string; desc: string; url: string; img: string; alt: string }
@@ -54,21 +54,21 @@ export function ProjectCards({ projects, layout }: { projects: Project[]; layout
     <div className={wrap[layout]}>
       {projects.map((p, i) =>
         layout === 'list' ? (
-          <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="group flex overflow-hidden rounded-2xl border bg-card transition-all hover:shadow-lg">
+          <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="group flex podx-card overflow-hidden">
             <img src={p.img} alt={p.alt} loading="lazy" className="h-auto w-40 shrink-0 object-cover sm:w-64" />
-            <div className="p-5">
-              <span className="flex items-center justify-between"><h3 className="font-semibold">{p.name}</h3><ArrowUpRight className="size-4 text-steel" /></span>
+            <div className="p-6">
+              <span className="flex items-center justify-between"><h3 className="text-lg font-medium text-[#001e2b]">{p.name}</h3><ArrowUpRight className="size-4 text-steel" /></span>
               <p className="mt-1 text-sm text-slate">{p.desc}</p>
-              <Badge variant="secondary" className="mt-4 px-1.5 py-0 text-[10px]">{p.cat}</Badge>
+              <Badge variant="secondary" className="mt-4 rounded-full bg-[#e3fcef] px-2.5 py-0.5 text-[13px] font-semibold text-[#00684a]">{p.cat}</Badge>
             </div>
           </a>
         ) : (
-          <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-1 hover:shadow-lg">
+          <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="group block podx-card overflow-hidden">
             <img src={p.img} alt={p.alt} loading="lazy" className={`w-full object-cover ${layout === 'masonry' ? (i % 3 === 0 ? 'h-64' : i % 3 === 1 ? 'h-40' : 'h-52') : 'h-44'}`} />
-            <div className="p-5">
-              <span className="flex items-center justify-between"><h3 className="font-semibold">{p.name}</h3><ArrowUpRight className="size-4 text-steel" /></span>
+            <div className="p-6">
+              <span className="flex items-center justify-between"><h3 className="text-lg font-medium text-[#001e2b]">{p.name}</h3><ArrowUpRight className="size-4 text-steel" /></span>
               <p className="mt-1 text-sm text-slate">{p.desc}</p>
-              <Badge variant="secondary" className="mt-4 px-1.5 py-0 text-[10px]">{p.cat}</Badge>
+              <Badge variant="secondary" className="mt-4 rounded-full bg-[#e3fcef] px-2.5 py-0.5 text-[13px] font-semibold text-[#00684a]">{p.cat}</Badge>
             </div>
           </a>
         ),
@@ -96,20 +96,20 @@ export function PostCards({ posts, layout }: { posts: Post[]; layout: Layout }) 
     <div className={wrap[layout]}>
       {posts.map((post, i) =>
         layout === 'list' ? (
-          <Link key={post.slug} to={`/blog/${post.slug}` as never} className="flex overflow-hidden rounded-2xl border bg-card transition-all hover:shadow-lg">
+          <Link key={post.slug} to={`/blog/${post.slug}` as never} className="flex podx-card overflow-hidden">
             <img src={`/hub/assets/${blogImg[post.slug] ?? 'blog-hub.jpg'}`} alt={`Cover image for blog post: ${post.title}`} loading="lazy" className="h-auto w-40 shrink-0 object-cover sm:w-64" />
-            <div className="p-5">
+            <div className="p-6">
               <p className="text-xs text-steel"><time dateTime={post.date}>{post.date}</time></p>
-              <h3 className="mt-2 font-semibold text-balance">{post.title}</h3>
+              <h3 className="mt-2 text-lg font-medium text-balance text-[#001e2b]">{post.title}</h3>
               <p className="mt-2 line-clamp-3 text-sm text-slate">{post.desc}</p>
             </div>
           </Link>
         ) : (
-          <Link key={post.slug} to={`/blog/${post.slug}` as never} className="block overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-1 hover:shadow-lg">
+          <Link key={post.slug} to={`/blog/${post.slug}` as never} className="block podx-card overflow-hidden">
             <img src={`/hub/assets/${blogImg[post.slug] ?? 'blog-hub.jpg'}`} alt={`Cover image for blog post: ${post.title}`} loading="lazy" className={`w-full object-cover ${layout === 'masonry' ? (i % 3 === 0 ? 'h-60' : i % 3 === 1 ? 'h-36' : 'h-48') : 'h-40'}`} />
-            <div className="p-5">
+            <div className="p-6">
               <p className="text-xs text-steel"><time dateTime={post.date}>{post.date}</time></p>
-              <h3 className="mt-2 font-semibold text-balance">{post.title}</h3>
+              <h3 className="mt-2 text-lg font-medium text-balance text-[#001e2b]">{post.title}</h3>
               <p className="mt-2 line-clamp-3 text-sm text-slate">{post.desc}</p>
             </div>
           </Link>

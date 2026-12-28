@@ -2,10 +2,8 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, ArrowUpRight, BookOpenText, Play, Sparkles } from 'lucide-react'
 import { Badge } from '../components/ui/badge'
-import { Button } from '../components/ui/button'
 import { Card, CardDescription, CardTitle } from '../components/ui/card'
 import { Carousel, CarouselItem, CarouselNext, CarouselPrevious } from '../components/ui/carousel'
-import { DotPattern } from '../components/magicui/dot-pattern'
 import { Marquee } from '../components/magicui/marquee'
 import { projects, posts, videos } from '../data/hub'
 import { LayoutSwitch, PostCards, ProjectCards, useLayout } from '../components/layout-cards'
@@ -26,95 +24,150 @@ function Home() {
   const { t } = useTranslation()
   const [projLayout, setProjLayout] = useLayout('projects')
   const [blogLayout, setBlogLayout] = useLayout('blog')
+  const stats: [string, string, string][] = [
+    [String(projects.length), 'Projects shipped', '92%'],
+    [String(posts.length), 'Blog posts', '84%'],
+    ['3', 'GitHub stars', '46%'],
+    ['27', 'AI stack & tools', '100%'],
+  ]
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-6">
-      <section id="hero" className="relative overflow-hidden rounded-b-[2rem] bg-[#001E2B] px-6 py-14 text-center text-white sm:py-20">
-        <DotPattern className="[mask-image:radial-gradient(600px_circle_at_center,white,transparent)]" />
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center">
-          <img src="/hub/assets/ae358b2f5ea9.png" alt="ppgs8903 avatar" width={96} height={96} className="mb-6 size-24 rounded-full border-4 border-tint-mint object-cover" />
-          <h1 className="text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">{t('hero.title')}</h1>
-          <p className="mt-5 max-w-2xl text-base text-balance text-[#C3E7D5] sm:text-lg">{t('hero.sub')}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg" className="bg-[#00ED64] text-[#001E2B] hover:bg-[#00ED64]/90"><a href="#projects">{t('hero.ctaProjects')} <ArrowRight /></a></Button>
-            <Button asChild size="lg" variant="outline" className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"><Link to="/blog">{t('hero.ctaBlog')} <BookOpenText /></Link></Button>
+    <main id="main" className="w-full bg-white">
+      {/* Hero — podx-seo: light canvas, 7/5 grid, chip, green underline, right scorecard */}
+      <section id="hero" className="w-full overflow-hidden bg-white pt-10 pb-16 sm:pt-14 sm:pb-20">
+        <div className="podx-container grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="podx-chip"><span className="size-1.5 rounded-full bg-[#00ed64]" /> AI CODING AGENTS · CLAUDE CODE · CODEX · MCP</p>
+            <h1 className="mt-5 text-4xl leading-[44px] font-medium tracking-[-0.5px] text-balance text-[#001e2b] sm:text-5xl sm:leading-[58px] lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.2px]">
+              {t('hero.title')}{' '}
+              <span className="underline decoration-[#00ed64] decoration-4 underline-offset-8">ppgs8903</span>
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-7 text-[#3d4f5b]">{t('hero.sub')}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#projects" className="podx-btn-primary">{t('hero.ctaProjects')} <ArrowRight className="size-4" /></a>
+              <Link to="/blog" className="podx-btn-secondary">{t('hero.ctaBlog')} <BookOpenText className="size-4" /></Link>
+            </div>
+            <p className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              <img src="/hub/assets/ae358b2f5ea9.png" alt="ppgs8903 avatar" width={36} height={36} className="size-9 rounded-full border border-[#e1e5e8] object-cover" />
+              <a className="font-semibold text-[#00684a] hover:underline" href="https://github.com/ppgs8903" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a className="font-semibold text-[#00684a] hover:underline" href="https://www.youtube.com/@%E4%B8%96%E7%95%8C%E6%9C%89%E9%BB%9E%E6%96%99" target="_blank" rel="noopener noreferrer">YouTube 世界有點料</a>
+            </p>
           </div>
-          <dl className="mt-10 grid grid-cols-3 gap-8 sm:gap-16">
-            {[[String(projects.length), 'Projects'], [String(posts.length), 'Blog posts'], ['3', 'Stars']].map(([v, l]) => (
-              <div key={l} className="flex flex-col"><dd className="order-1 text-2xl font-bold tracking-tight tabular-nums sm:text-3xl">{v}</dd><dt className="order-2 mt-1 text-xs text-steel">{l}</dt></div>
-            ))}
-          </dl>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2" aria-label={t('sections.skills')}>
-            {skills.map(([f, alt]) => <img key={f} src={`/hub/assets/${f}`} alt={alt} title={alt} width={28} height={28} loading="lazy" className="size-7 object-contain" />)}
+          <div className="lg:col-span-5">
+            <div className="podx-card p-6 shadow-[0_12px_24px_-4px_rgba(0,30,43,0.12)]">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-semibold tracking-wide text-[#001e2b] uppercase">Builder scorecard</h2>
+                <span className="podx-chip">Live</span>
+              </div>
+              <dl className="mt-5 space-y-4">
+                {stats.map(([v, l, w]) => (
+                  <div key={l}>
+                    <div className="flex items-baseline justify-between">
+                      <dt className="text-sm text-[#5c6c7a]">{l}</dt>
+                      <dd className="text-2xl font-medium text-[#001e2b] tabular-nums">{v}</dd>
+                    </div>
+                    <div className="mt-1.5 h-1.5 rounded-full bg-[#f4f7f6]"><div className="h-full rounded-full bg-[#00b545]" style={{ width: w }} /></div>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-6 border-t border-[#e1e5e8] pt-5">
+                <p className="podx-eyebrow">{t('sections.skills')}</p>
+                <div className="mt-3 flex flex-wrap items-center gap-2" aria-label={t('sections.skills')}>
+                  {skills.map(([f, alt]) => <img key={f} src={`/hub/assets/${f}`} alt={alt} title={alt} width={26} height={26} loading="lazy" className="size-[26px] object-contain" />)}
+                </div>
+              </div>
+            </div>
           </div>
-          <p className="mt-6 flex gap-4 text-sm font-medium">
-            <a className="text-[#00ED64] hover:underline" href="https://github.com/ppgs8903" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a className="text-[#00ED64] hover:underline" href="https://www.youtube.com/@%E4%B8%96%E7%95%8C%E6%9C%89%E9%BB%9E%E6%96%99" target="_blank" rel="noopener noreferrer">YouTube 世界有點料</a>
-          </p>
         </div>
       </section>
 
-      <section aria-label="Highlights" className="border-y py-5">
-        <Marquee pauseOnHover className="[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [--duration:28s]">
+      {/* Marquee — podx-seo dark strip */}
+      <section aria-label="Highlights" className="w-full overflow-hidden bg-[#001e2b] py-3 text-white shadow-inner">
+        <Marquee pauseOnHover className="[--duration:28s]">
           {marqueeItems.map((item) => (
-            <li key={item} className="flex items-center gap-2 rounded-full border bg-surface px-4 py-1.5 text-sm font-medium whitespace-nowrap text-charcoal"><Sparkles className="size-3.5 text-primary" /> {item}</li>
+            <li key={item} className="flex items-center gap-2 text-sm font-medium whitespace-nowrap text-white"><Sparkles className="size-3.5 text-[#00ed64]" /> {item}</li>
           ))}
         </Marquee>
       </section>
 
-      <section id="projects" aria-labelledby="featured-heading" className="py-14">
-        <div className="mx-auto max-w-2xl space-y-4 text-center">
-          <h2 id="featured-heading" className="text-3xl font-bold tracking-tight text-balance sm:text-5xl">{t('sections.featured')}</h2>
-          <p className="mx-auto max-w-[600px] text-balance text-slate md:text-xl/relaxed">{t('sections.featuredDesc')}</p>
+      {/* Featured carousel */}
+      <section id="projects" aria-labelledby="featured-heading" className="w-full bg-[#f9fbfa] py-16 sm:py-20">
+        <div className="podx-container">
+          <p className="podx-eyebrow">Featured</p>
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+            <h2 id="featured-heading" className="podx-h2">{t('sections.featured')}</h2>
+            <p className="max-w-md text-base leading-[26px] text-[#3d4f5b]">{t('sections.featuredDesc')}</p>
+          </div>
+          <Carousel className="mt-10 w-full">
+            {projects.map((p) => (
+              <CarouselItem key={p.name} className="pb-1">
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="block h-full">
+                  <Card className="podx-card flex h-full flex-col overflow-hidden shadow-none">
+                    <img src={p.img} alt={p.alt} loading="lazy" decoding="async" className="block h-44 w-full object-cover" />
+                    <div className="flex flex-1 flex-col p-6">
+                      <CardTitle className="text-lg font-medium text-[#001e2b]">{p.name}</CardTitle>
+                      <CardDescription className="mt-2 flex-1 text-sm leading-[22px] text-[#3d4f5b]">{p.desc}</CardDescription>
+                      <ul className="mt-4 flex flex-wrap gap-1"><li><Badge variant="secondary" className="rounded-full bg-[#e3fcef] px-2.5 py-0.5 text-[13px] font-semibold text-[#00684a]">{p.cat}</Badge></li></ul>
+                    </div>
+                  </Card>
+                </a>
+              </CarouselItem>))}
+            <CarouselPrevious className="left-2" /><CarouselNext className="right-2" />
+          </Carousel>
         </div>
-        <Carousel className="mt-10 w-full">
-          {projects.map((p) => (
-            <CarouselItem key={p.name} className="pb-1">
-              <a href={p.url} target="_blank" rel="noopener noreferrer" className="block h-full">
-                <Card className="flex h-full flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lg">
-                  <img src={p.img} alt={p.alt} loading="lazy" decoding="async" className="block h-44 w-full object-cover" />
-                  <div className="flex flex-1 flex-col px-5 py-4">
-                    <CardTitle className="text-base">{p.name}</CardTitle>
-                    <CardDescription className="mt-2 flex-1 text-sm text-slate">{p.desc}</CardDescription>
-                    <ul className="mt-4 flex flex-wrap gap-1"><li><Badge variant="secondary" className="px-1.5 py-0 text-[10px]">{p.cat}</Badge></li></ul>
-                  </div>
-                </Card>
+      </section>
+
+      {/* All projects */}
+      <section aria-labelledby="all-heading" className="w-full bg-white py-16 sm:py-20">
+        <div className="podx-container">
+          <p className="podx-eyebrow">Collection</p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
+            <h2 id="all-heading" className="podx-h2">{t('sections.all')}</h2>
+            <LayoutSwitch layout={projLayout} onChange={setProjLayout} label="Project list layout" />
+          </div>
+          <div className="mt-10"><ProjectCards projects={projects} layout={projLayout} /></div>
+        </div>
+      </section>
+
+      {/* Blog */}
+      <section aria-labelledby="blog-heading" className="w-full bg-[#f9fbfa] py-16 sm:py-20">
+        <div className="podx-container">
+          <p className="podx-eyebrow">Writing</p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
+            <h2 id="blog-heading" className="podx-h2">{t('sections.blog')}</h2>
+            <LayoutSwitch layout={blogLayout} onChange={setBlogLayout} label="Blog list layout" />
+          </div>
+          <div className="mt-10"><PostCards posts={posts} layout={blogLayout} /></div>
+        </div>
+      </section>
+
+      {/* Videos + stats */}
+      <section aria-labelledby="videos-heading" className="w-full bg-white py-16 sm:py-20">
+        <div className="podx-container">
+          <p className="podx-eyebrow">YouTube · 世界有點料</p>
+          <h2 id="videos-heading" className="podx-h2 mt-3">{t('sections.videos')}</h2>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {videos.map(([title, url]) => (
+              <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="podx-card overflow-hidden">
+                <span className="relative block">
+                  <img src={`https://i.ytimg.com/vi/${url.split('v=')[1]}/hqdefault.jpg`} alt={`YouTube thumbnail: ${title}`} loading="lazy" className="h-44 w-full object-cover" />
+                  <span className="absolute inset-0 flex items-center justify-center"><span className="flex size-12 items-center justify-center rounded-full bg-[#00684a]"><Play className="size-6 text-white" /></span></span>
+                </span>
+                <span className="block p-6 font-medium text-[#001e2b]">{title}</span>
               </a>
-            </CarouselItem>))}
-          <CarouselPrevious className="left-2" /><CarouselNext className="right-2" />
-        </Carousel>
-      </section>
-
-      <section aria-labelledby="all-heading" className="border-t py-14">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 id="all-heading" className="text-3xl font-bold tracking-tight">{t('sections.all')}</h2>
-          <LayoutSwitch layout={projLayout} onChange={setProjLayout} label="Project list layout" />
-        </div>
-        <div className="mt-8"><ProjectCards projects={projects} layout={projLayout} /></div>
-      </section>
-
-      <section aria-labelledby="blog-heading" className="border-t py-14">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 id="blog-heading" className="text-3xl font-bold tracking-tight">{t('sections.blog')}</h2>
-          <LayoutSwitch layout={blogLayout} onChange={setBlogLayout} label="Blog list layout" />
-        </div>
-        <div className="mt-8"><PostCards posts={posts} layout={blogLayout} /></div>
-      </section>
-
-      <section aria-labelledby="videos-heading" className="border-t py-14">
-        <h2 id="videos-heading" className="text-3xl font-bold tracking-tight">{t('sections.videos')}</h2>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {videos.map(([title, url]) => (
-            <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-1 hover:shadow-lg">
-              <span className="relative block">
-                <img src={`https://i.ytimg.com/vi/${url.split('v=')[1]}/hqdefault.jpg`} alt={`YouTube thumbnail: ${title}`} loading="lazy" className="h-44 w-full object-cover" />
-                <span className="absolute inset-0 flex items-center justify-center"><span className="flex size-12 items-center justify-center rounded-full bg-[#001E2B]/85"><Play className="size-6 text-[#00ED64]" /></span></span>
-              </span>
-              <span className="block p-5 font-medium">{title}</span>
-            </a>
-          ))}
-        </div>
-        <div className="mt-12 flex justify-center">
-          <img src="https://github-stats-extended.vercel.app/api?username=ppgs8903&show_icons=true&hide_border=false&disable_animations=true&title_color=00684a&icon_color=00b545&bg_color=f6fef9&text_color=171717&border_color=ebebeb" alt="ppgs8903 GitHub stats: stars, commits, pull requests" title="ppgs8903 GitHub stats" loading="lazy" className="max-w-full rounded-xl" />
+            ))}
+          </div>
+          <div className="mt-12 flex justify-center">
+            <img src="https://github-stats-extended.vercel.app/api?username=ppgs8903&show_icons=true&hide_border=false&disable_animations=true&title_color=00684a&icon_color=00b545&bg_color=ffffff&text_color=001e2b&border_color=e1e5e8" alt="ppgs8903 GitHub stats: stars, commits, pull requests" title="ppgs8903 GitHub stats" loading="lazy" className="max-w-full rounded-xl border border-[#e1e5e8]" />
+          </div>
+          {/* CTA — podx-seo light green band */}
+          <div className="mt-16 rounded-xl bg-[#e3fcef] p-8 sm:p-12">
+            <h2 className="podx-h2 max-w-2xl">Small products, built in the open with AI coding agents.</h2>
+            <p className="mt-3 max-w-2xl text-base leading-[26px] text-[#3d4f5b]">Games, extensions, an iPhone app, showcase sites, and a YouTube channel — every project and post collected on this hub.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#projects" className="podx-btn-primary">{t('hero.ctaProjects')} <ArrowRight className="size-4" /></a>
+              <a href="https://github.com/ppgs8903" target="_blank" rel="noopener noreferrer" className="podx-btn-secondary">GitHub <ArrowUpRight className="size-4" /></a>
+            </div>
+          </div>
         </div>
       </section>
     </main>

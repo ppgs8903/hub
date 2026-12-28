@@ -1,6 +1,6 @@
 @font-face{font-family:'Inter';src:url('/hub/fonts/inter-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Plus Jakarta Sans';src:url('/hub/fonts/plus-jakarta-var.woff2') format('woff2');font-weight:200 800;font-display:swap}
-h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spacing:-0.02em}
+h1,h2,h3,h4{font-family:Inter,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;font-weight:500}
 /* Inter is loaded from the document head (preconnect + display=swap) — see __root.tsx. */
 @import 'tailwindcss';
 @import 'tw-animate-css';
@@ -13,7 +13,7 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
  * shadcn CSS variables and Magic UI effect colors all derive from these.
  */
 :root {
-  --notion-primary: #00684a;
+  --notion-primary: #006e2a;
   --notion-primary-pressed: #00513a;
   --notion-primary-deep: #001e2b;
   --notion-brand-navy: #001e2b;
@@ -35,21 +35,21 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
   --notion-tint-sky: #e3fcef;
   --notion-tint-yellow: #f5f5f5;
   --notion-tint-cream: #fafafa;
-  --notion-canvas: #f9fbfa;
-  --notion-surface: #f9fbfa;
-  --notion-surface-soft: #ffffff;
-  --notion-hairline: #ebebeb;
-  --notion-ink: #171717;
-  --notion-charcoal: #171717;
-  --notion-slate: #4d4d4d;
-  --notion-steel: #888888;
+  --notion-canvas: #ffffff;
+  --notion-surface: #f4f7f6;
+  --notion-surface-soft: #f9fbfa;
+  --notion-hairline: #e1e5e8;
+  --notion-ink: #001e2b;
+  --notion-charcoal: #1a1c1c;
+  --notion-slate: #3d4f5b;
+  --notion-steel: #5c6c7a;
   --notion-on-dark-muted: #a1a1a1;
 
   /* shadcn variables, mapped from the Vercel tokens above */
   --radius: 0.75rem;
   --background: var(--notion-canvas);
   --foreground: var(--notion-ink);
-  --card: var(--notion-canvas);
+  --card: #ffffff;
   --card-foreground: var(--notion-ink);
   --popover: var(--notion-canvas);
   --popover-foreground: var(--notion-ink);
@@ -141,7 +141,7 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
   }
   body {
     @apply bg-background font-sans text-foreground antialiased;
-    line-height: 1.6;
+    line-height: 1.625; font-size:16px; color:#1a1c1c;
   }
   html {
     scroll-behavior: smooth;
@@ -199,3 +199,17 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spaci
     opacity: 0.2;
   }
 }
+
+/* podx-seo (Podxero Enterprise GEO DESIGN.md) utilities */
+.podx-container{max-width:1280px;margin-inline:auto;padding-inline:1.5rem}
+@media(min-width:1024px){.podx-container{padding-inline:2rem}}
+.podx-eyebrow{font-size:11px;line-height:16px;letter-spacing:1px;font-weight:600;text-transform:uppercase;color:#00684a}
+.podx-h2{font-size:32px;line-height:40px;letter-spacing:-0.3px;font-weight:500;color:#001e2b}
+@media(min-width:768px){.podx-h2{font-size:36px;line-height:45px;letter-spacing:-0.4px}}
+.podx-card{background:#fff;border:1px solid #e1e5e8;border-radius:12px;transition:box-shadow .2s}
+.podx-card:hover{box-shadow:0 4px 12px rgba(0,30,43,.08)}
+.podx-chip{display:inline-flex;align-items:center;gap:.375rem;border-radius:9999px;background:#e3fcef;color:#00684a;font-size:13px;font-weight:600;padding:.25rem .75rem}
+.podx-btn-primary{display:inline-flex;align-items:center;gap:.5rem;border-radius:9999px;background:#00684a;color:#fff;font-size:14px;line-height:18px;font-weight:600;padding:12px 24px;transition:background .2s}
+.podx-btn-primary:hover{background:#00513a}
+.podx-btn-secondary{display:inline-flex;align-items:center;gap:.5rem;border-radius:9999px;background:#fff;border:1px solid #c1ccd6;color:#001e2b;font-size:14px;line-height:18px;font-weight:600;padding:12px 24px;transition:background .2s}
+.podx-btn-secondary:hover{background:#f4f7f6}

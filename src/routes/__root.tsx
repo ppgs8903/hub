@@ -25,7 +25,7 @@ export const Route = createRootRoute({
       },
       { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1' },
       { name: 'author', content: 'ppgs8903' },
-      { name: 'theme-color', content: '#1a7f37' },
+      { name: 'theme-color', content: '#001e2b' },
       { property: 'og:site_name', content: 'ppgs8903 Hub' },
       { property: 'og:locale', content: 'en_US' },
       { property: 'og:type', content: 'website' },
@@ -87,7 +87,7 @@ function NotFound() {
 }
 
 const navLink =
-  'inline-flex shrink-0 items-center whitespace-nowrap text-sm font-medium text-charcoal transition-colors hover:text-primary xl:text-[15px] [&.active]:text-primary'
+  'inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-[#3b4b3b] transition-colors hover:bg-[#f4f7f6] hover:text-[#001e2b] [&.active]:bg-[#f4f7f6] [&.active]:text-[#001e2b]'
 
 function LanguageSwitcher() {
   const { i18n: inst } = useTranslation()
@@ -145,7 +145,7 @@ function SiteInfo() {
     staleTime: 5 * 60 * 1000,
   })
   return (
-    <p className="mt-2 text-xs text-tint-sky/60">
+    <p className="mt-2 text-xs text-[#5c6c7a]">
       {isLoading ? 'Loading site index…' : data ? `Site index: ${data} pages (llms.txt)` : ''}
     </p>
   )
@@ -170,15 +170,18 @@ function RootDocument({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
-        <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-          <div className="mx-auto flex h-16 max-w-6xl flex-nowrap items-center gap-3 px-4 sm:gap-4 sm:px-6">
+        <header className="sticky top-0 z-40 bg-white/90 shadow-[0_1px_8px_rgba(0,30,43,0.06)] backdrop-blur-lg">
+          <aside className="w-full bg-[#001e2b] px-6 py-2 text-center">
+            <Link to="/blog" className="text-[13px] font-medium text-[#00ed64] hover:underline">★ AI coding agents in the open: Claude Code, Codex &amp; MCP — read the workflow →</Link>
+          </aside>
+          <div className="podx-container flex h-20 flex-nowrap items-center gap-3">
             <Link
               to="/"
-              className="flex shrink-0 items-center gap-2 text-xl font-bold tracking-tight whitespace-nowrap"
+              className="flex shrink-0 items-center gap-2 text-[22px] font-bold tracking-tight whitespace-nowrap text-[#1a1c1c]"
             >
               <img src="/hub/favicon.svg" alt="" width={28} height={28} className="size-7 shrink-0 rounded-md" />
               <span>
-                ppgs8903<span className="text-primary"> hub</span>
+                ppgs8903<span className="text-[#00684a]"> hub</span>
               </span>
             </Link>
             <nav className="ml-auto hidden flex-nowrap items-center gap-4 lg:flex xl:gap-5" aria-label="Primary">
@@ -195,6 +198,7 @@ function RootDocument({ children }: { children: ReactNode }) {
               ))}
             </nav>
             <div className="ml-auto flex shrink-0 flex-nowrap items-center gap-2 whitespace-nowrap lg:ml-0">
+              <a href="https://github.com/ppgs8903" target="_blank" rel="noopener noreferrer" className="podx-btn-primary hidden !px-5 !py-2.5 md:inline-flex">GitHub</a>
               <LanguageSwitcher />
               <AnimatedThemeToggler />
             </div>
@@ -217,16 +221,16 @@ function RootDocument({ children }: { children: ReactNode }) {
           </nav>
         </header>
         <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-        <footer className="bg-brand-navy text-white">
-          <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <p className="flex items-center gap-2 text-xl font-bold">
+        <footer className="bg-[#f9fbfa] text-[#1a1c1c] shadow-[0_-1px_0_rgba(0,30,43,0.06)]">
+          <div className="podx-container grid gap-8 py-16 sm:grid-cols-2 lg:grid-cols-6">
+            <div className="lg:col-span-3">
+              <p className="flex items-center gap-2 text-[22px] font-bold">
                 <img src="/hub/favicon.svg" alt="" width={28} height={28} className="size-7 rounded-md" />
                 <span>
-                  ppgs8903<span className="text-brand-purple-300"> hub</span>
+                  ppgs8903<span className="text-[#00684a]"> hub</span>
                 </span>
               </p>
-              <p className="mt-3 text-sm text-tint-sky/80">{t('footer.tagline')}</p>
+              <p className="mt-3 text-sm leading-[22px] text-[#5c6c7a]">{t('footer.tagline')}</p>
               <QueryClientProvider client={queryClient}>
                 <SiteInfo />
               </QueryClientProvider>
@@ -235,18 +239,18 @@ function RootDocument({ children }: { children: ReactNode }) {
                   href="https://github.com/ppgs8903"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-tint-sky hover:text-white"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#00684a] hover:underline"
                 >
                   <Code2 className="size-4" /> github.com/ppgs8903
                 </a>
               </address>
             </div>
             <nav aria-label={t('footer.explore')}>
-              <h2 className="font-semibold">{t('footer.explore')}</h2>
-              <ul className="mt-3 space-y-2 text-sm text-tint-sky/85">
+              <h2 className="text-sm font-semibold tracking-wider text-[#1a1c1c] uppercase">{t('footer.explore')}</h2>
+              <ul className="mt-3 space-y-2 text-sm leading-[22px] text-[#5c6c7a]">
                 {nav.map((n) => (
                   <li key={n.to}>
-                    <Link to={n.to} className="hover:text-white">
+                    <Link to={n.to} className="hover:text-[#006e2a]">
                       {n.label}
                     </Link>
                   </li>
@@ -254,11 +258,11 @@ function RootDocument({ children }: { children: ReactNode }) {
               </ul>
             </nav>
             <nav aria-label={t('footer.sites')}>
-              <h2 className="font-semibold">{t('footer.sites')}</h2>
-              <ul className="mt-3 space-y-2 text-sm text-tint-sky/85">
+              <h2 className="text-sm font-semibold tracking-wider text-[#1a1c1c] uppercase">{t('footer.sites')}</h2>
+              <ul className="mt-3 space-y-2 text-sm leading-[22px] text-[#5c6c7a]">
                 {externalSites.map((s) => (
                   <li key={s.url}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#006e2a]">
                       {s.name}
                     </a>
                   </li>
@@ -266,23 +270,23 @@ function RootDocument({ children }: { children: ReactNode }) {
               </ul>
             </nav>
             <nav aria-label={t('footer.legal')}>
-              <h2 className="font-semibold">{t('footer.legal')}</h2>
-              <ul className="mt-3 space-y-2 text-sm text-tint-sky/85">
+              <h2 className="text-sm font-semibold tracking-wider text-[#1a1c1c] uppercase">{t('footer.legal')}</h2>
+              <ul className="mt-3 space-y-2 text-sm leading-[22px] text-[#5c6c7a]">
                 <li>
-                  <Link to="/privacy" className="hover:text-white">
+                  <Link to="/privacy" className="hover:text-[#006e2a]">
                     {t('footer.privacy')}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/terms" className="hover:text-white">
+                  <Link to="/terms" className="hover:text-[#006e2a]">
                     {t('footer.terms')}
                   </Link>
                 </li>
               </ul>
             </nav>
           </div>
-          <Separator className="bg-white/10" />
-          <p className="px-6 py-6 text-center text-sm text-tint-sky/70">© 2026 ppgs8903 · {t('footer.rights')}</p>
+          <Separator className="bg-[#e1e5e8]" />
+          <p className="podx-container py-6 text-[13px] text-[#5c6c7a]">© 2026 ppgs8903 · {t('footer.rights')}</p>
         </footer>
         <Dock
           items={[
