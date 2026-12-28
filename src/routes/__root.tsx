@@ -3,15 +3,16 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
 import Cookies from 'js-cookie'
 import { useUiStore } from '../lib/stores'
-import { AnimatedThemeToggler, Dock } from '../components/magicui/extra'
+import { AnimatedThemeToggler } from '../components/magicui/animated-theme-toggler'
+import { Dock, DockIcon } from '../components/magicui/dock'
+import { ToggleGroup, ToggleGroupItem } from '../components/ui/toggle-group'
 import { useTranslation } from 'react-i18next'
-import { Code2 } from 'lucide-react'
+import { BookOpenText, Home, LayoutGrid } from 'lucide-react'
 import appCss from '../styles.css?url'
 import i18n, { languages } from '../i18n'
 import { externalSites } from '../lib/sites'
 import { OG_IMAGE, OG_IMAGE_ALT, SITE, jsonLd } from '../lib/seo'
 import { Separator } from '../components/ui/separator'
-import { cn } from '../lib/utils'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -49,6 +50,11 @@ export const Route = createRootRoute({
       { rel: 'manifest', href: '/hub/manifest.webmanifest' },
     ],
     scripts: [
+      {
+        // Apply the saved theme before first paint (no light flash, survives reload)
+        children:
+          "try{var t=localStorage.getItem('theme')||localStorage.getItem('hub-theme')||localStorage.getItem('certfolio-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}",
+      },
       ...jsonLd({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
@@ -87,7 +93,7 @@ function NotFound() {
 }
 
 const navLink =
-  'inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-[#3b4b3b] transition-colors hover:bg-[#f4f7f6] hover:text-[#001e2b] [&.active]:bg-[#f4f7f6] [&.active]:text-[#001e2b]'
+  'inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-[#3b4b3b] dark:text-[#d4d4d4] transition-colors hover:bg-[#f4f7f6] dark:hover:bg-white/10 hover:text-[#001e2b] dark:hover:text-white [&.active]:bg-[#f4f7f6] dark:[&.active]:bg-white/10 [&.active]:text-[#001e2b] dark:[&.active]:text-white'
 
 function LanguageSwitcher() {
   const { i18n: inst } = useTranslation()
@@ -102,30 +108,29 @@ function LanguageSwitcher() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   return (
-    <div
-      className="inline-flex h-9 shrink-0 flex-nowrap items-center gap-0.5 rounded-full border bg-surface p-1 whitespace-nowrap sm:gap-1"
-      role="group"
+    <ToggleGroup
+      type="single"
+      value={languages.find((l) => inst.language.startsWith(l.code))?.code}
+      onValueChange={(code) => {
+        if (!code) return
+        void i18n.changeLanguage(code)
+        setLang(code)
+        document.documentElement.lang = code
+      }}
       aria-label="Language"
+      className="h-9 shrink-0 flex-nowrap rounded-full border bg-surface p-1 whitespace-nowrap"
     >
       {languages.map((l) => (
-        <button
+        <ToggleGroupItem
           key={l.code}
-          type="button"
-          onClick={() => {
-            void i18n.changeLanguage(l.code)
-            setLang(l.code)
-            document.documentElement.lang = l.code
-          }}
-          className={cn(
-            'inline-flex h-7 shrink-0 items-center justify-center rounded-full px-2 text-[13px] leading-none font-semibold whitespace-nowrap transition-colors sm:px-2.5',
-            inst.language.startsWith(l.code) ? 'bg-primary text-white' : 'text-charcoal hover:bg-accent',
-          )}
-          aria-pressed={inst.language.startsWith(l.code)}
+          value={l.code}
+          aria-label={l.label}
+          className="h-7 shrink-0 !rounded-full px-2 text-[13px] leading-none font-semibold whitespace-nowrap sm:px-2.5 data-[state=on]:bg-primary data-[state=on]:text-white"
         >
           {l.label}
-        </button>
+        </ToggleGroupItem>
       ))}
-    </div>
+    </ToggleGroup>
   )
 }
 
@@ -145,7 +150,7 @@ function SiteInfo() {
     staleTime: 5 * 60 * 1000,
   })
   return (
-    <p className="mt-2 text-xs text-[#5c6c7a]">
+    <p className="mt-2 text-xs text-[#5c6c7a] dark:text-[#8a8a8a]">
       {isLoading ? 'Loading site index…' : data ? `Site index: ${data} pages (llms.txt)` : ''}
     </p>
   )
@@ -157,6 +162,7 @@ function RootDocument({ children }: { children: ReactNode }) {
   const nav = [
     { to: '/', label: t('nav.home') },
     { to: '/blog', label: t('nav.blog') },
+    { to: '/certificates', label: t('nav.certificates') },
   ] as const
   return (
     <html lang="en">
@@ -170,18 +176,18 @@ function RootDocument({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
-        <header className="sticky top-0 z-40 bg-white/90 shadow-[0_1px_8px_rgba(0,30,43,0.06)] backdrop-blur-lg">
+        <header className="sticky top-0 z-40 bg-white/90 dark:bg-black/90 shadow-[0_1px_8px_rgba(0,30,43,0.06)] backdrop-blur-lg">
           <aside className="w-full bg-[#001e2b] px-6 py-2 text-center">
             <Link to="/blog" className="text-[13px] font-medium text-[#00ed64] hover:underline">★ AI coding agents in the open: Claude Code, Codex &amp; MCP — read the workflow →</Link>
           </aside>
-          <div className="podx-container flex h-20 flex-nowrap items-center gap-3">
+          <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-8 flex h-20 flex-nowrap items-center gap-3">
             <Link
               to="/"
-              className="flex shrink-0 items-center gap-2 text-[22px] font-bold tracking-tight whitespace-nowrap text-[#1a1c1c]"
+              className="flex shrink-0 items-center gap-2 text-[22px] font-bold tracking-tight whitespace-nowrap text-[#1a1c1c] dark:text-white"
             >
               <img src="/hub/favicon.svg" alt="" width={28} height={28} className="size-7 shrink-0 rounded-md" />
               <span>
-                ppgs8903<span className="text-[#00684a]"> hub</span>
+                ppgs8903<span className="text-[#00684a] dark:text-[#00ed64]"> hub</span>
               </span>
             </Link>
             <nav className="ml-auto hidden flex-nowrap items-center gap-4 lg:flex xl:gap-5" aria-label="Primary">
@@ -198,7 +204,7 @@ function RootDocument({ children }: { children: ReactNode }) {
               ))}
             </nav>
             <div className="ml-auto flex shrink-0 flex-nowrap items-center gap-2 whitespace-nowrap lg:ml-0">
-              <a href="https://github.com/ppgs8903" target="_blank" rel="noopener noreferrer" className="podx-btn-primary hidden !px-5 !py-2.5 md:inline-flex">GitHub</a>
+              <a href="https://github.com/ppgs8903" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#00ed64] px-6 py-3 text-sm leading-[18px] font-semibold text-[#001e2b] transition-colors hover:bg-[#00b545] hidden !px-5 !py-2.5 md:inline-flex">GitHub</a>
               <LanguageSwitcher />
               <AnimatedThemeToggler />
             </div>
@@ -221,33 +227,23 @@ function RootDocument({ children }: { children: ReactNode }) {
           </nav>
         </header>
         <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-        <footer className="bg-[#f9fbfa] text-[#1a1c1c] shadow-[0_-1px_0_rgba(0,30,43,0.06)]">
-          <div className="podx-container grid gap-8 py-16 sm:grid-cols-2 lg:grid-cols-6">
+        <footer className="bg-[#f9fbfa] dark:bg-black text-[#1a1c1c] dark:text-white shadow-[0_-1px_0_rgba(0,30,43,0.06)]">
+          <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-8 grid gap-8 py-16 sm:grid-cols-2 lg:grid-cols-6">
             <div className="lg:col-span-3">
               <p className="flex items-center gap-2 text-[22px] font-bold">
                 <img src="/hub/favicon.svg" alt="" width={28} height={28} className="size-7 rounded-md" />
                 <span>
-                  ppgs8903<span className="text-[#00684a]"> hub</span>
+                  ppgs8903<span className="text-[#00684a] dark:text-[#00ed64]"> hub</span>
                 </span>
               </p>
-              <p className="mt-3 text-sm leading-[22px] text-[#5c6c7a]">{t('footer.tagline')}</p>
+              <p className="mt-3 text-sm leading-[22px] text-[#5c6c7a] dark:text-[#8a8a8a]">{t('footer.tagline')}</p>
               <QueryClientProvider client={queryClient}>
                 <SiteInfo />
               </QueryClientProvider>
-              <address className="mt-4 not-italic">
-                <a
-                  href="https://github.com/ppgs8903"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#00684a] hover:underline"
-                >
-                  <Code2 className="size-4" /> github.com/ppgs8903
-                </a>
-              </address>
             </div>
             <nav aria-label={t('footer.explore')}>
-              <h2 className="text-sm font-semibold tracking-wider text-[#1a1c1c] uppercase">{t('footer.explore')}</h2>
-              <ul className="mt-3 space-y-2 text-sm leading-[22px] text-[#5c6c7a]">
+              <h2 className="text-sm font-semibold tracking-wider text-[#1a1c1c] dark:text-white uppercase">{t('footer.explore')}</h2>
+              <ul className="mt-3 space-y-2 text-sm leading-[22px] text-[#5c6c7a] dark:text-[#8a8a8a]">
                 {nav.map((n) => (
                   <li key={n.to}>
                     <Link to={n.to} className="hover:text-[#006e2a]">
@@ -258,9 +254,9 @@ function RootDocument({ children }: { children: ReactNode }) {
               </ul>
             </nav>
             <nav aria-label={t('footer.sites')}>
-              <h2 className="text-sm font-semibold tracking-wider text-[#1a1c1c] uppercase">{t('footer.sites')}</h2>
-              <ul className="mt-3 space-y-2 text-sm leading-[22px] text-[#5c6c7a]">
-                {externalSites.map((s) => (
+              <h2 className="text-sm font-semibold tracking-wider text-[#1a1c1c] dark:text-white uppercase">{t('footer.sites')}</h2>
+              <ul className="mt-3 space-y-2 text-sm leading-[22px] text-[#5c6c7a] dark:text-[#8a8a8a]">
+                {externalSites.filter((s) => s.name !== 'GitHub').map((s) => (
                   <li key={s.url}>
                     <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#006e2a]">
                       {s.name}
@@ -270,8 +266,8 @@ function RootDocument({ children }: { children: ReactNode }) {
               </ul>
             </nav>
             <nav aria-label={t('footer.legal')}>
-              <h2 className="text-sm font-semibold tracking-wider text-[#1a1c1c] uppercase">{t('footer.legal')}</h2>
-              <ul className="mt-3 space-y-2 text-sm leading-[22px] text-[#5c6c7a]">
+              <h2 className="text-sm font-semibold tracking-wider text-[#1a1c1c] dark:text-white uppercase">{t('footer.legal')}</h2>
+              <ul className="mt-3 space-y-2 text-sm leading-[22px] text-[#5c6c7a] dark:text-[#8a8a8a]">
                 <li>
                   <Link to="/privacy" className="hover:text-[#006e2a]">
                     {t('footer.privacy')}
@@ -285,16 +281,23 @@ function RootDocument({ children }: { children: ReactNode }) {
               </ul>
             </nav>
           </div>
-          <Separator className="bg-[#e1e5e8]" />
-          <p className="podx-container py-6 text-[13px] text-[#5c6c7a]">© 2026 ppgs8903 · {t('footer.rights')}</p>
+          <Separator className="bg-[#e1e5e8] dark:bg-white/10" />
+          <p className="mx-auto w-full max-w-[1280px] px-6 lg:px-8 py-6 text-[13px] text-[#5c6c7a] dark:text-[#8a8a8a]">© 2026 ppgs8903 · {t('footer.rights')}</p>
         </footer>
         <Dock
-          items={[
-            { label: 'Home', href: '/hub/' },
-            { label: 'Projects', href: '/hub/#projects' },
-            { label: 'Blog', href: '/hub/blog/' },
-          ]}
-        />
+          disableMagnification
+          className="fixed bottom-5 left-1/2 z-40 mt-0 -translate-x-1/2 bg-background/85 shadow-lg md:hidden"
+        >
+          <DockIcon>
+            <a href="/hub/" aria-label="Home" className="flex flex-col items-center gap-0.5 text-[11px] font-medium"><Home className="size-5" />Home</a>
+          </DockIcon>
+          <DockIcon>
+            <a href="/hub/#projects" aria-label="Projects" className="flex flex-col items-center gap-0.5 text-[11px] font-medium"><LayoutGrid className="size-5" />Projects</a>
+          </DockIcon>
+          <DockIcon>
+            <a href="/hub/blog/" aria-label="Blog" className="flex flex-col items-center gap-0.5 text-[11px] font-medium"><BookOpenText className="size-5" />Blog</a>
+          </DockIcon>
+        </Dock>
         <Scripts />
       </body>
     </html>

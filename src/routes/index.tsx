@@ -1,9 +1,11 @@
+import { useRef } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
+import Autoplay from 'embla-carousel-autoplay'
 import { ArrowRight, ArrowUpRight, BookOpenText, Play, Sparkles } from 'lucide-react'
 import { Badge } from '../components/ui/badge'
 import { Card, CardDescription, CardTitle } from '../components/ui/card'
-import { Carousel, CarouselItem, CarouselNext, CarouselPrevious } from '../components/ui/carousel'
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from '../components/ui/carousel'
 import { Marquee } from '../components/magicui/marquee'
 import { MagicCard } from '../components/ui/magic-card'
 import { ShimmerButton } from '../components/ui/shimmer-button'
@@ -26,6 +28,7 @@ const marqueeItems = ['Claude Code','Codex','MCP','AI coding agents','POW! ARCAD
 
 function Home() {
   const { t } = useTranslation()
+  const autoplay = useRef(Autoplay({ delay: 4000, stopOnInteraction: true }))
   const [projLayout, setProjLayout] = useLayout('projects')
   const [blogLayout, setBlogLayout] = useLayout('blog')
   const stats: [string, string, string][] = [
@@ -35,30 +38,30 @@ function Home() {
     ['27', 'AI stack & tools', '100%'],
   ]
   return (
-    <main id="main" className="w-full bg-white">
+    <main id="main" className="w-full bg-white dark:bg-[#0a0a0a]">
       {/* Hero — podx-seo: light canvas, 7/5 grid, chip, green underline, right scorecard */}
       <section id="hero" className="relative w-full overflow-hidden bg-[radial-gradient(circle_at_85%_10%,#e3fcef_0,transparent_38%),linear-gradient(180deg,#fff,#f9fbfa)] pt-10 pb-20 sm:pt-14">
-        <div className="podx-container relative grid items-center gap-10 lg:grid-cols-12">
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-8 relative grid items-center gap-10 lg:grid-cols-12">
           <div className="relative z-10 lg:col-span-7 lg:-mr-10">
-            <p className="podx-chip"><span className="size-1.5 rounded-full bg-[#00ed64]" /> AI CODING AGENTS · CLAUDE CODE · CODEX · MCP</p>
-            <h1 className="mt-5 text-4xl leading-[44px] font-medium tracking-[-0.5px] text-balance text-[#001e2b] sm:text-5xl sm:leading-[58px] lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.2px]">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-[#e3fcef] px-3 py-1 text-[13px] font-semibold text-[#00684a] dark:bg-[#0f2a20] dark:text-[#00ed64]"><span className="size-1.5 rounded-full bg-[#00ed64]" /> AI CODING AGENTS · CLAUDE CODE · CODEX · MCP</p>
+            <h1 className="mt-5 text-4xl leading-[44px] font-medium tracking-[-0.5px] text-balance text-[#001e2b] dark:text-white sm:text-5xl sm:leading-[58px] lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.2px]">
               {t('hero.title')}{' '}
               <span className="underline decoration-[#00ed64] decoration-4 underline-offset-8">ppgs8903</span>
             </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-7 text-[#3d4f5b]">{t('hero.sub')}</p>
+            <p className="mt-5 max-w-2xl text-lg leading-7 text-[#3d4f5b] dark:text-[#a3a3a3]">{t('hero.sub')}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ShimmerButton background="#00684a" shimmerColor="#00ed64" className="px-6 py-3 text-sm font-semibold text-white" onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}>{t('hero.ctaProjects')}</ShimmerButton>
-              <Link to="/blog"><InteractiveHoverButton className="border-[#c1ccd6] bg-white px-6 py-3 text-sm text-[#001e2b] [&_.bg-primary]:bg-[#00684a]">{t('hero.ctaBlog')}</InteractiveHoverButton></Link>
+              <Link to="/blog"><InteractiveHoverButton className="border-[#c1ccd6] dark:border-white/15 bg-white dark:bg-[#0a0a0a] px-6 py-3 text-sm text-[#001e2b] dark:text-white [&_.bg-primary]:bg-[#00684a]">{t('hero.ctaBlog')}</InteractiveHoverButton></Link>
             </div>
             <p className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-              <img src="/hub/assets/ae358b2f5ea9.png" alt="ppgs8903 avatar" width={36} height={36} className="size-9 rounded-full border border-[#e1e5e8] object-cover" />
-              <a className="font-semibold text-[#00684a] hover:underline" href="https://github.com/ppgs8903" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a className="font-semibold text-[#00684a] hover:underline" href="https://www.youtube.com/@%E4%B8%96%E7%95%8C%E6%9C%89%E9%BB%9E%E6%96%99" target="_blank" rel="noopener noreferrer">YouTube 世界有點料</a>
+              <img src="/hub/assets/ae358b2f5ea9.png" alt="ppgs8903 avatar" width={36} height={36} className="size-9 rounded-full border border-[#e1e5e8] dark:border-white/10 object-cover" />
+              <a className="font-semibold text-[#00684a] dark:text-[#00ed64] hover:underline" href="https://github.com/ppgs8903" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a className="font-semibold text-[#00684a] dark:text-[#00ed64] hover:underline" href="https://www.youtube.com/@%E4%B8%96%E7%95%8C%E6%9C%89%E9%BB%9E%E6%96%99" target="_blank" rel="noopener noreferrer">YouTube 世界有點料</a>
             </p>
           </div>
           <div className="relative lg:col-span-5 lg:translate-y-8">
             <div className="absolute -top-8 -left-8 z-10 rotate-[-6deg] rounded-full bg-[#00684a] px-4 py-2 text-sm font-bold text-white shadow-lg">9 projects · live</div>
-            <div className="podx-card rotate-[1.5deg] overflow-hidden shadow-[0_12px_24px_-4px_rgba(0,30,43,0.12)]">
+            <div className="rounded-xl border border-[#e1e5e8] bg-white transition-shadow hover:shadow-[0_4px_12px_rgba(0,30,43,0.08)] dark:border-white/10 dark:bg-[#0a0a0a] rotate-[1.5deg] overflow-hidden shadow-[0_12px_24px_-4px_rgba(0,30,43,0.12)]">
               <div className="grid grid-cols-2 gap-1 bg-[#001e2b] p-1">
                 <img src="/hub/assets/project-pow-arcade.jpg" alt="POW! ARCADE mini-game collection preview" className="aspect-video w-full rounded-lg object-cover object-left" />
                 <img src="/hub/assets/project-md2x.jpg" alt="md2x-articles editor screenshot" className="aspect-video w-full translate-y-2 rounded-lg object-cover object-left" />
@@ -69,8 +72,8 @@ function Home() {
                 <div className="flex flex-wrap gap-2">
                   {stats.map(([v,l]) => <span key={l} className="rounded-full bg-[#00684a] px-3 py-1 text-sm font-semibold text-white">{v} {l}</span>)}
                 </div>
-                <div className="mt-5 border-t border-[#e1e5e8] pt-4">
-                  <p className="podx-eyebrow">{t('sections.skills')}</p>
+                <div className="mt-5 border-t border-[#e1e5e8] dark:border-white/10 pt-4">
+                  <p className="text-[11px] leading-4 font-semibold tracking-[1px] text-[#00684a] uppercase dark:text-[#00ed64]">{t('sections.skills')}</p>
                   <div className="mt-3 flex flex-wrap items-center gap-2" aria-label={t('sections.skills')}>
                     {skills.map(([f, alt]) => <img key={f} src={`/hub/assets/${f}`} alt={alt} title={alt} width={26} height={26} loading="lazy" className="size-[26px] object-contain" />)}
                   </div>
@@ -91,38 +94,47 @@ function Home() {
       </section>
 
       {/* Featured carousel */}
-      <section id="projects" aria-labelledby="featured-heading" className="w-full bg-[#f9fbfa] py-16 sm:py-20">
-        <div className="podx-container">
-          <p className="podx-eyebrow">Featured</p>
+      <section id="projects" aria-labelledby="featured-heading" className="w-full bg-[#f9fbfa] dark:bg-black py-16 sm:py-20">
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-8">
+          <p className="text-[11px] leading-4 font-semibold tracking-[1px] text-[#00684a] uppercase dark:text-[#00ed64]">Featured</p>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-            <h2 id="featured-heading" className="podx-h2">{t('sections.featured')}</h2>
-            <p className="max-w-md text-base leading-[26px] text-[#3d4f5b]">{t('sections.featuredDesc')}</p>
+            <h2 id="featured-heading" className="text-[32px] leading-10 font-medium tracking-[-0.3px] text-[#001e2b] md:text-4xl md:leading-[45px] md:tracking-[-0.4px] dark:text-white">{t('sections.featured')}</h2>
+            <p className="max-w-md text-base leading-[26px] text-[#3d4f5b] dark:text-[#a3a3a3]">{t('sections.featuredDesc')}</p>
           </div>
-          <Carousel className="mt-10 w-full">
-            {projects.map((p) => (
-              <CarouselItem key={p.name} className="pb-1">
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="group block h-full">
-                  <MagicCard gradientColor="#00ed64" gradientOpacity={0.14} gradientFrom="#00ed64" gradientTo="#00684a" className="relative flex h-full flex-col overflow-hidden rounded-xl border-[#e1e5e8] bg-white p-0 shadow-none">
-                    <span className="block overflow-hidden"><img src={p.img} alt={p.alt} loading="lazy" decoding="async" className="block h-56 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" /></span><BorderBeam size={90} duration={9} colorFrom="#00ed64" colorTo="#00684a" />
-                    <div className="flex flex-1 flex-col p-6">
-                      <CardTitle className="text-lg font-medium text-[#001e2b]">{p.name}</CardTitle>
-                      <CardDescription className="mt-2 flex-1 text-sm leading-[22px] text-[#3d4f5b]">{p.desc}</CardDescription>
-                      <ul className="mt-4 flex flex-wrap gap-1"><li><Badge variant="secondary" className="rounded-full bg-[#e3fcef] px-2.5 py-0.5 text-[13px] font-semibold text-[#00684a]">{p.cat}</Badge></li></ul>
-                    </div>
-                  </MagicCard>
-                </a>
-              </CarouselItem>))}
+          <Carousel
+            opts={{ align: 'start', loop: true }}
+            plugins={[autoplay.current]}
+            className="mt-10 w-full"
+            onMouseEnter={autoplay.current.stop}
+            onMouseLeave={autoplay.current.reset}
+          >
+            <CarouselContent>
+              {projects.map((p) => (
+                <CarouselItem key={p.name} className="pb-1 sm:basis-1/2 lg:basis-1/3">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" draggable={false} className="group block h-full select-none">
+                    <MagicCard gradientColor="#00ed64" gradientOpacity={0.14} gradientFrom="#00ed64" gradientTo="#00684a" className="relative flex h-full flex-col overflow-hidden rounded-xl border-[#e1e5e8] dark:border-white/10 bg-white dark:bg-[#0a0a0a] p-0 shadow-none">
+                      <span className="block overflow-hidden"><img src={p.img} alt={p.alt} loading="lazy" decoding="async" draggable={false} className="block h-56 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" /></span><BorderBeam size={90} duration={9} colorFrom="#00ed64" colorTo="#00684a" />
+                      <div className="flex flex-1 flex-col p-6">
+                        <CardTitle className="text-lg font-medium text-[#001e2b] dark:text-white">{p.name}</CardTitle>
+                        <CardDescription className="mt-2 flex-1 text-sm leading-[22px] text-[#3d4f5b] dark:text-[#a3a3a3]">{p.desc}</CardDescription>
+                        <ul className="mt-4 flex flex-wrap gap-1"><li><Badge variant="secondary" className="rounded-full bg-[#e3fcef] dark:bg-[#0f2a20] px-2.5 py-0.5 text-[13px] font-semibold text-[#00684a] dark:text-[#00ed64]">{p.cat}</Badge></li></ul>
+                      </div>
+                    </MagicCard>
+                  </a>
+                </CarouselItem>))}
+            </CarouselContent>
             <CarouselPrevious className="left-2" /><CarouselNext className="right-2" />
+            <CarouselDots className="mt-5" />
           </Carousel>
         </div>
       </section>
 
       {/* All projects */}
-      <section aria-labelledby="all-heading" className="w-full bg-white py-16 sm:py-20">
-        <div className="podx-container">
-          <p className="podx-eyebrow">Collection</p>
+      <section aria-labelledby="all-heading" className="w-full bg-white dark:bg-[#0a0a0a] py-16 sm:py-20">
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-8">
+          <p className="text-[11px] leading-4 font-semibold tracking-[1px] text-[#00684a] uppercase dark:text-[#00ed64]">Collection</p>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
-            <h2 id="all-heading" className="podx-h2">{t('sections.all')}</h2>
+            <h2 id="all-heading" className="text-[32px] leading-10 font-medium tracking-[-0.3px] text-[#001e2b] md:text-4xl md:leading-[45px] md:tracking-[-0.4px] dark:text-white">{t('sections.all')}</h2>
             <LayoutSwitch layout={projLayout} onChange={setProjLayout} label="Project list layout" />
           </div>
           <div className="mt-10"><ProjectCards projects={projects} layout={projLayout} /></div>
@@ -130,11 +142,11 @@ function Home() {
       </section>
 
       {/* Blog */}
-      <section aria-labelledby="blog-heading" className="w-full bg-[#f9fbfa] py-16 sm:py-20">
-        <div className="podx-container">
-          <p className="podx-eyebrow">Writing</p>
+      <section aria-labelledby="blog-heading" className="w-full bg-[#f9fbfa] dark:bg-black py-16 sm:py-20">
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-8">
+          <p className="text-[11px] leading-4 font-semibold tracking-[1px] text-[#00684a] uppercase dark:text-[#00ed64]">Writing</p>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
-            <h2 id="blog-heading" className="podx-h2">{t('sections.blog')}</h2>
+            <h2 id="blog-heading" className="text-[32px] leading-10 font-medium tracking-[-0.3px] text-[#001e2b] md:text-4xl md:leading-[45px] md:tracking-[-0.4px] dark:text-white">{t('sections.blog')}</h2>
             <LayoutSwitch layout={blogLayout} onChange={setBlogLayout} label="Blog list layout" />
           </div>
           <div className="mt-10"><PostCards posts={posts} layout={blogLayout} /></div>
@@ -142,31 +154,27 @@ function Home() {
       </section>
 
       {/* Videos + stats */}
-      <section aria-labelledby="videos-heading" className="w-full bg-white py-16 sm:py-20">
-        <div className="podx-container">
-          <p className="podx-eyebrow">YouTube · 世界有點料</p>
-          <h2 id="videos-heading" className="podx-h2 mt-3">{t('sections.videos')}</h2>
+      <section aria-labelledby="videos-heading" className="w-full bg-white dark:bg-[#0a0a0a] py-16 sm:py-20">
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-8">
+          <p className="text-[11px] leading-4 font-semibold tracking-[1px] text-[#00684a] uppercase dark:text-[#00ed64]">YouTube · 世界有點料</p>
+          <h2 id="videos-heading" className="text-[32px] leading-10 font-medium tracking-[-0.3px] text-[#001e2b] md:text-4xl md:leading-[45px] md:tracking-[-0.4px] dark:text-white mt-3">{t('sections.videos')}</h2>
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {videos.map(([title, url]) => (
-              <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="podx-card overflow-hidden">
+              <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-[#e1e5e8] bg-white transition-shadow hover:shadow-[0_4px_12px_rgba(0,30,43,0.08)] dark:border-white/10 dark:bg-[#0a0a0a] overflow-hidden">
                 <span className="relative block">
                   <img src={`https://i.ytimg.com/vi/${url.split('v=')[1]}/hqdefault.jpg`} alt={`YouTube thumbnail: ${title}`} loading="lazy" className="h-44 w-full object-cover" />
                   <span className="absolute inset-0 flex items-center justify-center"><span className="flex size-12 items-center justify-center rounded-full bg-[#00684a]"><Play className="size-6 text-white" /></span></span>
                 </span>
-                <span className="block p-6 font-medium text-[#001e2b]">{title}</span>
+                <span className="block p-6 font-medium text-[#001e2b] dark:text-white">{title}</span>
               </a>
             ))}
           </div>
-          <div className="mt-12 flex justify-center">
-            <img src="https://github-stats-extended.vercel.app/api?username=ppgs8903&show_icons=true&hide_border=false&disable_animations=true&title_color=00684a&icon_color=00b545&bg_color=ffffff&text_color=001e2b&border_color=e1e5e8" alt="ppgs8903 GitHub stats: stars, commits, pull requests" title="ppgs8903 GitHub stats" loading="lazy" className="max-w-full rounded-xl border border-[#e1e5e8]" />
-          </div>
           {/* CTA — podx-seo light green band */}
-          <div className="mt-16 rounded-xl bg-[#e3fcef] p-8 sm:p-12">
-            <h2 className="podx-h2 max-w-2xl">Small products, built in the open with AI coding agents.</h2>
-            <p className="mt-3 max-w-2xl text-base leading-[26px] text-[#3d4f5b]">Games, extensions, an iPhone app, showcase sites, and a YouTube channel — every project and post collected on this hub.</p>
+          <div className="mt-16 rounded-xl bg-[#e3fcef] dark:bg-[#0f2a20] p-8 sm:p-12">
+            <h2 className="text-[32px] leading-10 font-medium tracking-[-0.3px] text-[#001e2b] md:text-4xl md:leading-[45px] md:tracking-[-0.4px] dark:text-white max-w-2xl">Small products, built in the open with AI coding agents.</h2>
+            <p className="mt-3 max-w-2xl text-base leading-[26px] text-[#3d4f5b] dark:text-[#a3a3a3]">Games, extensions, an iPhone app, showcase sites, and a YouTube channel — every project and post collected on this hub.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#projects" className="podx-btn-primary">{t('hero.ctaProjects')} <ArrowRight className="size-4" /></a>
-              <a href="https://github.com/ppgs8903" target="_blank" rel="noopener noreferrer" className="podx-btn-secondary">GitHub <ArrowUpRight className="size-4" /></a>
+              <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-[#00ed64] px-6 py-3 text-sm leading-[18px] font-semibold text-[#001e2b] transition-colors hover:bg-[#00b545]">{t('hero.ctaProjects')} <ArrowRight className="size-4" /></a>
             </div>
           </div>
         </div>

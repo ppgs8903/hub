@@ -1,33 +1,34 @@
 import { Link } from '@tanstack/react-router'
-import { ChevronRight } from 'lucide-react'
 import { Fragment } from 'react'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from './ui/breadcrumb'
 
-// Visible breadcrumb trail; mirrors breadcrumbLd() structured data.
+// shadcn/ui Breadcrumb (Radix Slot); mirrors breadcrumbLd() structured data.
 export function Breadcrumbs({ items }: { items: { name: string; to?: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-8">
-      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-steel">
+    <Breadcrumb className="mb-8">
+      <BreadcrumbList>
         {items.map((item, i) => (
           <Fragment key={`${item.name}-${i}`}>
-            {i > 0 && (
-              <li aria-hidden="true">
-                <ChevronRight className="size-3.5" />
-              </li>
-            )}
-            <li>
+            {i > 0 && <BreadcrumbSeparator />}
+            <BreadcrumbItem>
               {item.to ? (
-                <Link to={item.to} className="transition-colors hover:text-primary">
-                  {item.name}
-                </Link>
+                <BreadcrumbLink asChild>
+                  <Link to={item.to}>{item.name}</Link>
+                </BreadcrumbLink>
               ) : (
-                <span aria-current="page" className="font-medium text-charcoal">
-                  {item.name}
-                </span>
+                <BreadcrumbPage>{item.name}</BreadcrumbPage>
               )}
-            </li>
+            </BreadcrumbItem>
           </Fragment>
         ))}
-      </ol>
-    </nav>
+      </BreadcrumbList>
+    </Breadcrumb>
   )
 }
