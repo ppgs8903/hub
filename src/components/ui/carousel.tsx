@@ -160,7 +160,7 @@ export function CarouselPrevious({
       variant={variant}
       size={size}
       className={cn(
-        'absolute size-8 touch-manipulation rounded-full bg-white dark:bg-[#0a0a0a] shadow',
+        'absolute size-10 touch-manipulation rounded-full border-[#c1ccd6] bg-white text-[#001e2b] shadow-md hover:bg-[#e3fcef] dark:border-white/30 dark:bg-black dark:text-white dark:hover:bg-[#0f2a20]',
         orientation === 'horizontal'
           ? 'top-1/2 -left-4 -translate-y-1/2'
           : '-top-4 left-1/2 -translate-x-1/2 rotate-90',
@@ -189,7 +189,7 @@ export function CarouselNext({
       variant={variant}
       size={size}
       className={cn(
-        'absolute size-8 touch-manipulation rounded-full bg-white dark:bg-[#0a0a0a] shadow',
+        'absolute size-10 touch-manipulation rounded-full border-[#c1ccd6] bg-white text-[#001e2b] shadow-md hover:bg-[#e3fcef] dark:border-white/30 dark:bg-black dark:text-white dark:hover:bg-[#0f2a20]',
         orientation === 'horizontal'
           ? 'top-1/2 -right-4 -translate-y-1/2'
           : '-bottom-4 left-1/2 -translate-x-1/2 rotate-90',
@@ -238,7 +238,7 @@ export function CarouselDots({ className }: { className?: string }) {
           onClick={() => api?.scrollTo(i)}
           className={cn(
             'h-1.5 touch-manipulation rounded-full transition-all',
-            i === selected ? 'w-5 bg-[#00684a]' : 'w-1.5 bg-[#c1ccd6] dark:bg-white/25 hover:bg-[#00684a]/60',
+            i === selected ? 'w-5 bg-[#00684a] dark:bg-[#00ed64]' : 'w-1.5 bg-[#c1ccd6] dark:bg-white/25 hover:bg-[#00684a]/60',
           )}
         />
       ))}

@@ -28,7 +28,7 @@ const marqueeItems = ['Claude Code','Codex','MCP','AI coding agents','POW! ARCAD
 
 function Home() {
   const { t } = useTranslation()
-  const autoplay = useRef(Autoplay({ delay: 4000, stopOnInteraction: true }))
+  const autoplay = useRef(Autoplay({ delay: 4000, stopOnInteraction: false, stopOnMouseEnter: true }))
   const [projLayout, setProjLayout] = useLayout('projects')
   const [blogLayout, setBlogLayout] = useLayout('blog')
   const stats: [string, string, string][] = [
@@ -105,8 +105,6 @@ function Home() {
             opts={{ align: 'start', loop: true }}
             plugins={[autoplay.current]}
             className="mt-10 w-full"
-            onMouseEnter={autoplay.current.stop}
-            onMouseLeave={autoplay.current.reset}
           >
             <CarouselContent>
               {projects.map((p) => (
