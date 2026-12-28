@@ -33,9 +33,9 @@ function Home() {
   return (
     <main id="main" className="w-full bg-white">
       {/* Hero — podx-seo: light canvas, 7/5 grid, chip, green underline, right scorecard */}
-      <section id="hero" className="w-full overflow-hidden bg-white pt-10 pb-16 sm:pt-14 sm:pb-20">
-        <div className="podx-container grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+      <section id="hero" className="relative w-full overflow-hidden bg-[radial-gradient(circle_at_85%_10%,#e3fcef_0,transparent_38%),linear-gradient(180deg,#fff,#f9fbfa)] pt-10 pb-20 sm:pt-14">
+        <div className="podx-container relative grid items-center gap-10 lg:grid-cols-12">
+          <div className="relative z-10 lg:col-span-7 lg:-mr-10">
             <p className="podx-chip"><span className="size-1.5 rounded-full bg-[#00ed64]" /> AI CODING AGENTS · CLAUDE CODE · CODEX · MCP</p>
             <h1 className="mt-5 text-4xl leading-[44px] font-medium tracking-[-0.5px] text-balance text-[#001e2b] sm:text-5xl sm:leading-[58px] lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.2px]">
               {t('hero.title')}{' '}
@@ -52,27 +52,24 @@ function Home() {
               <a className="font-semibold text-[#00684a] hover:underline" href="https://www.youtube.com/@%E4%B8%96%E7%95%8C%E6%9C%89%E9%BB%9E%E6%96%99" target="_blank" rel="noopener noreferrer">YouTube 世界有點料</a>
             </p>
           </div>
-          <div className="lg:col-span-5">
-            <div className="podx-card p-6 shadow-[0_12px_24px_-4px_rgba(0,30,43,0.12)]">
-              <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold tracking-wide text-[#001e2b] uppercase">Builder scorecard</h2>
-                <span className="podx-chip">Live</span>
+          <div className="relative lg:col-span-5 lg:translate-y-8">
+            <div className="absolute -top-8 -left-8 z-10 rotate-[-6deg] rounded-full bg-[#00684a] px-4 py-2 text-sm font-bold text-white shadow-lg">9 projects · live</div>
+            <div className="podx-card rotate-[1.5deg] overflow-hidden shadow-[0_12px_24px_-4px_rgba(0,30,43,0.12)]">
+              <div className="grid grid-cols-2 gap-1 bg-[#001e2b] p-1">
+                <img src="/hub/assets/project-pow-arcade.jpg" alt="POW! ARCADE mini-game collection preview" className="aspect-video w-full rounded-lg object-cover object-left" />
+                <img src="/hub/assets/project-md2x.jpg" alt="md2x-articles editor screenshot" className="aspect-video w-full translate-y-2 rounded-lg object-cover object-left" />
+                <img src="/hub/assets/project-youtube.jpg" alt="世界有點料 YouTube video thumbnail" className="aspect-video w-full -translate-y-1 rounded-lg object-cover object-left" />
+                <img src="/hub/assets/project-postlingo.jpg" alt="PostLingo Reddit translation extension preview" className="aspect-video w-full rounded-lg object-cover object-left" />
               </div>
-              <dl className="mt-5 space-y-4">
-                {stats.map(([v, l, w]) => (
-                  <div key={l}>
-                    <div className="flex items-baseline justify-between">
-                      <dt className="text-sm text-[#5c6c7a]">{l}</dt>
-                      <dd className="text-2xl font-medium text-[#001e2b] tabular-nums">{v}</dd>
-                    </div>
-                    <div className="mt-1.5 h-1.5 rounded-full bg-[#f4f7f6]"><div className="h-full rounded-full bg-[#00b545]" style={{ width: w }} /></div>
+              <div className="p-6">
+                <div className="flex flex-wrap gap-2">
+                  {stats.map(([v,l]) => <span key={l} className="rounded-full bg-[#00684a] px-3 py-1 text-sm font-semibold text-white">{v} {l}</span>)}
+                </div>
+                <div className="mt-5 border-t border-[#e1e5e8] pt-4">
+                  <p className="podx-eyebrow">{t('sections.skills')}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2" aria-label={t('sections.skills')}>
+                    {skills.map(([f, alt]) => <img key={f} src={`/hub/assets/${f}`} alt={alt} title={alt} width={26} height={26} loading="lazy" className="size-[26px] object-contain" />)}
                   </div>
-                ))}
-              </dl>
-              <div className="mt-6 border-t border-[#e1e5e8] pt-5">
-                <p className="podx-eyebrow">{t('sections.skills')}</p>
-                <div className="mt-3 flex flex-wrap items-center gap-2" aria-label={t('sections.skills')}>
-                  {skills.map(([f, alt]) => <img key={f} src={`/hub/assets/${f}`} alt={alt} title={alt} width={26} height={26} loading="lazy" className="size-[26px] object-contain" />)}
                 </div>
               </div>
             </div>
@@ -102,7 +99,7 @@ function Home() {
               <CarouselItem key={p.name} className="pb-1">
                 <a href={p.url} target="_blank" rel="noopener noreferrer" className="block h-full">
                   <Card className="podx-card flex h-full flex-col overflow-hidden shadow-none">
-                    <img src={p.img} alt={p.alt} loading="lazy" decoding="async" className="block h-44 w-full object-cover" />
+                    <img src={p.img} alt={p.alt} loading="lazy" decoding="async" className="block h-56 w-full object-cover" />
                     <div className="flex flex-1 flex-col p-6">
                       <CardTitle className="text-lg font-medium text-[#001e2b]">{p.name}</CardTitle>
                       <CardDescription className="mt-2 flex-1 text-sm leading-[22px] text-[#3d4f5b]">{p.desc}</CardDescription>

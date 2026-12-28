@@ -68,7 +68,7 @@ function ProjectCarouselCell({ projects }: { projects: Project[] }) {
       aria-label="Featured projects carousel"
     >
       <a href={p.url} target="_blank" rel="noopener noreferrer" className="block">
-        <img key={p.name} src={p.img} alt={p.alt} loading="lazy" className="h-44 w-full object-cover opacity-90 transition-opacity duration-500" />
+        <img key={p.name} src={p.img} alt={p.alt} loading="lazy" className="h-52 w-full object-cover transition-opacity duration-500" />
         <div className="p-6">
           <span className="flex items-center justify-between">
             <h3 className="text-lg font-medium text-white">{p.name}</h3>

@@ -18,7 +18,7 @@ export function Marquee({
           key={i}
           aria-hidden={i === 1}
           className={cn(
-            'flex shrink-0 animate-marquee items-stretch gap-[var(--gap)] pr-[var(--gap)] motion-reduce:animate-none',
+            'flex shrink-0 animate-marquee items-stretch gap-[var(--gap)] pr-[var(--gap)] [will-change:transform] [backface-visibility:hidden] motion-reduce:animate-none',
             pauseOnHover && 'group-hover:[animation-play-state:paused]',
             reverse && '[animation-direction:reverse]',
           )}
