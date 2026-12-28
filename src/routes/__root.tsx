@@ -7,7 +7,7 @@ import { AnimatedThemeToggler } from '../components/magicui/animated-theme-toggl
 import { Dock, DockIcon } from '../components/magicui/dock'
 import { ToggleGroup, ToggleGroupItem } from '../components/ui/toggle-group'
 import { useTranslation } from 'react-i18next'
-import { BookOpenText, Home, LayoutGrid } from 'lucide-react'
+import { Award, BookOpenText, Home, LayoutGrid } from 'lucide-react'
 import appCss from '../styles.css?url'
 import i18n, { languages } from '../i18n'
 import { externalSites } from '../lib/sites'
@@ -296,6 +296,9 @@ function RootDocument({ children }: { children: ReactNode }) {
           </DockIcon>
           <DockIcon>
             <a href="/hub/blog/" aria-label="Blog" className="flex flex-col items-center gap-0.5 text-[11px] font-medium"><BookOpenText className="size-5" />Blog</a>
+          </DockIcon>
+          <DockIcon>
+            <a href="/hub/certificates/" aria-label="Certificates" className="flex flex-col items-center gap-0.5 text-[11px] font-medium"><Award className="size-5" />Certificates</a>
           </DockIcon>
         </Dock>
         <Scripts />
