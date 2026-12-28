@@ -1,8 +1,0 @@
-dist
-node_modules
-.tanstack
-screenshots
-pdf-src
-package-lock.json
-src/routeTree.gen.ts
-public
