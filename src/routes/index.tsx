@@ -5,12 +5,10 @@ import { Badge } from '../components/ui/badge'
 import { Button } from '../components/ui/button'
 import { Card, CardDescription, CardTitle } from '../components/ui/card'
 import { Carousel, CarouselItem, CarouselNext, CarouselPrevious } from '../components/ui/carousel'
-import { BlurFade } from '../components/magicui/blur-fade'
 import { DotPattern } from '../components/magicui/dot-pattern'
 import { Marquee } from '../components/magicui/marquee'
 import { projects, posts, videos } from '../data/hub'
 import { jsonLd, seo } from '../lib/seo'
-import BlurText from '../components/reactbits/blur-text'
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -32,21 +30,17 @@ function Home() {
         <DotPattern className="[mask-image:radial-gradient(600px_circle_at_center,white,transparent)]" />
         <div className="relative mx-auto flex max-w-3xl flex-col items-center">
           <img src="/hub/assets/ae358b2f5ea9.png" alt="ppgs8903 avatar" width={96} height={96} className="mb-6 size-24 rounded-full border-4 border-tint-mint object-cover" />
-          <BlurFade delay={0.04}><h1 className="text-4xl font-bold tracking-tighter text-balance sm:text-6xl">{t('hero.title')}</h1></BlurFade>
-          <BlurText key={t('hero.sub')} text={t('hero.sub')} animateBy="words" direction="top" delay={25} className="mt-5 max-w-2xl justify-center text-base text-balance text-[#C3E7D5] sm:text-lg" />
-          <BlurFade delay={0.16}>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <h1 className="text-4xl font-bold tracking-tighter text-balance sm:text-6xl">{t('hero.title')}</h1>
+          <p className="mt-5 max-w-2xl text-base text-balance text-[#C3E7D5] sm:text-lg">{t('hero.sub')}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Button asChild size="lg" className="bg-[#00ED64] text-[#001E2B] hover:bg-[#00ED64]/90"><a href="#projects">{t('hero.ctaProjects')} <ArrowRight /></a></Button>
               <Button asChild size="lg" variant="outline" className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"><Link to="/blog">{t('hero.ctaBlog')} <BookOpenText /></Link></Button>
             </div>
-          </BlurFade>
-          <BlurFade delay={0.2}>
-            <dl className="mt-12 grid grid-cols-3 gap-8 sm:gap-16">
+          <dl className="mt-12 grid grid-cols-3 gap-8 sm:gap-16">
               {[[String(projects.length),'Projects'],[String(posts.length),'Blog posts'],['3','Stars']].map(([v,l]) => (
                 <div key={l} className="flex flex-col"><dd className="order-1 text-2xl font-bold tracking-tight tabular-nums sm:text-3xl">{v}</dd><dt className="order-2 mt-1 text-xs text-steel">{l}</dt></div>
               ))}
             </dl>
-          </BlurFade>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-2" aria-label={t('sections.skills')}>
             {skills.map(([f, alt]) => <img key={f} src={`/hub/assets/${f}`} alt={alt} title={alt} width={28} height={28} loading="lazy" className="size-7 object-contain" />)}
           </div>
@@ -75,7 +69,7 @@ function Home() {
             <CarouselItem key={p.name} className="pb-1">
               <a href={p.url} target="_blank" rel="noopener noreferrer" className="block h-full">
                 <Card className="flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-md">
-                  {p.img ? <img src={p.img} alt={p.alt} loading="lazy" decoding="async" className="block h-44 w-full object-cover object-top" /> : <div className="flex h-44 items-center justify-center bg-tint-mint"><Icon className="size-10 text-primary" strokeWidth={1.5} /></div>}
+                  {p.img ? <img src={p.img} alt={p.alt} loading="lazy" decoding="async" className="block h-44 w-full bg-[#001E2B] object-contain" /> : <div className="flex h-44 items-center justify-center bg-tint-mint"><Icon className="size-10 text-primary" strokeWidth={1.5} /></div>}
                   <div className="flex flex-1 flex-col px-5 py-4">
                     <CardTitle className="text-base">{p.name}</CardTitle>
                     <CardDescription className="mt-2 flex-1 text-sm text-slate">{p.desc}</CardDescription>
