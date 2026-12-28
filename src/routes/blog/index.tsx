@@ -9,12 +9,15 @@ export const Route = createFileRoute('/blog/')({
 function BlogIndex() {
   const [layout, setLayout] = useLayout('blog')
   return (
-    <main id="main" className="w-full bg-white dark:bg-[#0a0a0a] py-16 sm:py-20"><div className="mx-auto w-full max-w-[1280px] px-6 lg:px-8">
-        <p className="text-[11px] leading-4 font-semibold tracking-[1px] text-[#00684a] uppercase dark:text-[#00ed64]">Writing</p>
-        <h1 className="text-[32px] leading-10 font-medium tracking-[-0.3px] text-[#001e2b] md:text-4xl md:leading-[45px] md:tracking-[-0.4px] dark:text-white mt-3">Blog</h1>
-        <p className="mt-4 max-w-2xl text-lg leading-7 text-[#3d4f5b] dark:text-[#a3a3a3]">AI coding agents, small products, games, and videos — notes from building everything on this hub.</p>
-        <div className="mt-8 flex justify-end"><LayoutSwitch layout={layout} onChange={setLayout} label="Blog list layout" /></div>
-        <div className="mt-6"><PostCards posts={posts} layout={layout} /></div>
+    <main id="main" className="w-full bg-white py-14 dark:bg-black sm:py-16"><div className="mx-auto w-full max-w-[1280px] px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
+          <div>
+            <h1 className="text-[32px] leading-10 font-medium tracking-[-0.3px] text-[#001e2b] md:text-4xl md:leading-[45px] md:tracking-[-0.4px] dark:text-white">Blog</h1>
+            <p className="mt-3 max-w-2xl text-lg leading-7 text-[#3d4f5b] dark:text-[#a3a3a3]">AI coding agents, small products, games, and videos — notes from building everything on this hub.</p>
+          </div>
+          <LayoutSwitch layout={layout} onChange={setLayout} label="Blog list layout" />
+        </div>
+        <div className="mt-10"><PostCards posts={posts} layout={layout} /></div>
       </div>
     </main>
   )
