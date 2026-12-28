@@ -1,0 +1,16 @@
+# ppgs8903 AI Full-Stack Hub
+> Personal hub of ppgs8903, a full-stack developer building small products with AI coding agents (Claude Code, Codex, MCP), TypeScript, Java, Docker, and Cloudflare. Collects projects, blog posts, and videos in one place.
+
+## Pages
+- [Home](https://ppgs8903.github.io/hub/): profile, AI stack and tools, projects, latest videos, GitHub stats
+- [Blog](https://ppgs8903.github.io/hub/blog/): notes on AI coding agents and shipping small products
+- [Importing Markdown into X Articles with md2x-articles](https://ppgs8903.github.io/hub/blog/md2x-articles-import-markdown-to-x/): How md2x-articles helps import Markdown drafts into X Articles: a small browser tool for writers who draft in Markdown and publish long-form posts on X.
+- [PostLingo: Translating Reddit Posts in Place](https://ppgs8903.github.io/hub/blog/postlingo-translate-reddit-in-place/): PostLingo is a Chrome extension that translates Reddit posts inline, in place, without opening new tabs or calling the Reddit API. Built by full-stack developer ppgs8903.
+- [My AI Coding Agent Workflow: Claude Code, Codex, and MCP](https://ppgs8903.github.io/hub/blog/ai-coding-agents-claude-code-codex-mcp-workflow/): A full-stack developer workflow with AI coding agents: Claude Code and Codex for implementation, MCP (Model Context Protocol) for connecting tools, TypeScript, Java, Docker, and Cloudflare for shipping.
+
+## Projects
+- POW! ARCADE: mini-game collection (github.com/ppgs8903/pow-arcade)
+- PostLingo: translate Reddit posts in place, Chrome extension (github.com/ppgs8903/postlingo)
+- Certfolio: certificates, websites, and blog showcase (github.com/ppgs8903/certfolio)
+- LogicOracly: iPhone app for Chinese metaphysics
+- md2x-articles: import Markdown drafts into X Articles

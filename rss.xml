@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>ppgs8903 AI Full-Stack Hub Blog</title>
+<link>https://ppgs8903.github.io/hub/blog/</link><description>AI coding agents, full-stack shipping notes by ppgs8903</description>
+<language>en</language><item><title>Importing Markdown into X Articles with md2x-articles</title><link>https://ppgs8903.github.io/hub/blog/md2x-articles-import-markdown-to-x/</link>
+<guid>https://ppgs8903.github.io/hub/blog/md2x-articles-import-markdown-to-x/</guid><pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<description>How md2x-articles helps import Markdown drafts into X Articles: a small browser tool for writers who draft in Markdown and publish long-form posts on X.</description></item><item><title>PostLingo: Translating Reddit Posts in Place</title><link>https://ppgs8903.github.io/hub/blog/postlingo-translate-reddit-in-place/</link>
+<guid>https://ppgs8903.github.io/hub/blog/postlingo-translate-reddit-in-place/</guid><pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<description>PostLingo is a Chrome extension that translates Reddit posts inline, in place, without opening new tabs or calling the Reddit API. Built by full-stack developer ppgs8903.</description></item><item><title>My AI Coding Agent Workflow: Claude Code, Codex, and MCP</title><link>https://ppgs8903.github.io/hub/blog/ai-coding-agents-claude-code-codex-mcp-workflow/</link>
+<guid>https://ppgs8903.github.io/hub/blog/ai-coding-agents-claude-code-codex-mcp-workflow/</guid><pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+<description>A full-stack developer workflow with AI coding agents: Claude Code and Codex for implementation, MCP (Model Context Protocol) for connecting tools, TypeScript, Java, Docker, and Cloudflare for shipping.</description></item></channel></rss>

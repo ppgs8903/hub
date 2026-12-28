@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ppgs8903.github.io/hub/sitemap.xml
